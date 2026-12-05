@@ -6,17 +6,54 @@
 <title>RBM 上肢康复设备 · 运动原型</title>
 <link rel="stylesheet" href="prototype.css">
 <script defer src="vendor/three.min.js"></script>
+<script defer src="handhold/parts.js"></script>
+<script defer src="wrist_description/wrist-data.js"></script>
+<script defer src="handhold/assembly.js"></script>
+<script defer src="inspection.js"></script>
+<script defer src="hole-drawing.js"></script>
+<script defer src="drawing.js"></script>
+<script defer src="review-history.js"></script>
+<script defer src="review.js"></script>
+<script defer src="vendor/manifold-3.5.5.js"></script>
+<script defer src="contact-inspection.js"></script>
+<script defer src="arm-fit.js"></script>
 <script defer src="prototype.js"></script>
-</head>
-<body>
+<link rel="stylesheet" href="glass.css"></head>
+<body class="machine">
 <main>
 <div class="workspace">
 <section class="stage" aria-label="三维运动预览">
-<div class="views" aria-label="相机视角"><button data-view="iso" aria-pressed="true">等轴</button><button data-view="top" aria-pressed="false">俯视</button><button data-view="side" aria-pressed="false">侧视</button></div>
 <div id="viewport"><svg id="part-labels" aria-hidden="true"></svg><p id="error" role="alert" hidden></p></div>
-<div class="stage-bottom"><span id="guide">拖动背景旋转视角，滚轮缩放。</span><label class="approach-toggle"><input type="checkbox" id="approach"> 显示中立位入手路径</label><label class="approach-toggle"><input type="checkbox" id="show-labels"> 显示部件名称</label><span id="endpoint" title="坐标原点为底座回转轴在桌面上的投影"></span></div>
+<nav class="picker" aria-label="末端选型"><button type="button" data-wrist="A" aria-pressed="true">双侧 U 形</button><button type="button" data-wrist="B" aria-pressed="false">单侧 C 形</button><button type="button" data-wrist="C" aria-pressed="false">嵌套环</button><button type="button" data-wrist="R" aria-pressed="false">双同步带</button><button type="button" data-wrist="L" aria-pressed="false">曲柄连杆</button><button type="button" data-wrist="N" aria-pressed="false">斜轴腕</button></nav>
 </section>
-<aside aria-label="关节控制">
+<details class="settings"><summary><span>视图与控制</span></summary><aside aria-label="整机控制">
+<nav class="inspect-tabs" aria-label="检查视图"><button data-inspect="motion" aria-pressed="true">运动</button><button data-inspect="sizes" aria-pressed="false">关键尺寸</button><button data-inspect="explode" aria-pressed="false">爆炸图</button><button data-inspect="fit" aria-pressed="false">人体对比</button></nav>
+<div class="settings-content">
+<section id="arm-options" class="inspect-content"><label><span>运动时显示人体</span><input id="motion-arm" type="checkbox" checked></label>
+<label>人体参考 <select id="fit-profile"><option value="f5">女性 P5</option><option value="f50">女性 P50</option><option value="m50">男性 P50</option><option value="m95" selected>男性 P95</option></select></label><p id="motion-gap"></p>
+<details id="contacts"><summary>当前姿态干涉检查</summary><p>按当前装配网格求实体交集，列出大于 0.5 mm³ 的重叠。握持和承托处的人体接触也会列出。</p><output id="contacts-status"></output><ol id="contacts-list"></ol></details></section>
+<section id="fit-panel" class="inspect-content" hidden><h2>人体与设备 · 1∶1</h2>
+<label for="fit-travel">滑台伸出 <output id="fit-travel-value">0 mm</output></label><input id="fit-travel" type="range" min="0" max="180" value="0">
+<button id="fit-align" type="button">按体型对位</button><p>水平导轨、腕部中立。肘后缘基准在肘轴后方 30 mm。换体型时滑台按前伸长对位，虚线显示两个握点之间的偏差。</p>
+<dl id="fit-readout"></dl><details><summary>尺寸来源与假设</summary><p>上臂长、前臂长、手长、手宽及功能前伸长取项目《人体关键参数范围》中的 GB/T 10000—2023 成人数据。前臂围借用项目 60–69 岁同性交叉参考。腕部截面、掌厚、手指弯曲和肘后缘对托垫的定位是建模假设；各项百分位来自独立测量。</p></details></section>
+<section id="component-nav" class="inspect-content" hidden><label for="part-dimension">装配结构</label><select id="part-dimension" aria-label="选择装配体、子装配体或零件"></select>
+<div id="component-path"></div><details class="component-branches"><summary>下一级部件</summary><div id="component-children"></div></details>
+</section><section id="size-panel" class="inspect-content" hidden><h2>关键尺寸</h2>
+<label>分类高亮 <select id="part-highlight"><option value="">按所选部件</option><option value="motor">所有电机</option><option value="bearing">所有轴承</option><option value="drive">传动件</option><option value="mount">支架与座</option><option value="hardware">紧固件</option><option value="other">其他部件</option></select></label>
+<p id="drawing-title"></p><figure class="dimension-card"><figcaption>三维尺寸 <button type="button" data-enlarge="detail-3d" aria-label="放大三维尺寸">放大</button></figcaption><div id="detail-3d"><canvas aria-label="所选部件的可旋转模型"></canvas><svg aria-label="三维外形尺寸"></svg></div></figure>
+<p class="drawing-heading">第一角投影 <button type="button" data-enlarge="orthographic" aria-label="放大整张四视图">整图放大</button></p><div class="ortho-grid" id="orthographic"><figure><figcaption>主视图</figcaption><canvas data-plane="front" aria-label="主视图"></canvas></figure><figure><figcaption>左视图</figcaption><canvas data-plane="left" aria-label="左视图"></canvas></figure><figure><figcaption>俯视图</figcaption><canvas data-plane="top" aria-label="俯视图"></canvas></figure><figure><figcaption>等轴测图</figcaption><canvas data-plane="iso" aria-label="等轴测图"></canvas></figure></div><p id="part-spec"></p><p id="part-note"></p>
+<section class="hole-card" aria-labelledby="hole-heading">
+<h3 id="hole-heading">孔位尺寸 <button type="button" data-enlarge="hole-sheet" aria-label="放大孔位尺寸" disabled>整图放大</button></h3>
+<div id="hole-sheet"></div>
+</section>
+<details class="motor-spec"><summary>整机执行器资料</summary><table><thead><tr><th>安装位置</th><th>型号 / 外形</th></tr></thead><tbody><tr><td>肘俯仰、臂回转</td><td><a href="../关节执行器/8009/8009P.png" target="_blank">8009P · Ø98 × 61.7</a></td></tr><tr><td>导轨伸缩</td><td><a href="../关节执行器/4310/17667122970b916f.png" target="_blank">4310 · Ø57 × 46</a></td></tr><tr><td>腕滚转、屈伸、偏航</td><td><a href="../关节执行器/3507/1789975161f3a3d5 (1).png" target="_blank">3507 · Ø46 × 37.9</a></td></tr></tbody></table></details></section>
+<section id="explosion-panel" class="inspect-content" hidden><h2>双侧 U 形 · 爆炸装配</h2><label>查看范围 <select id="explosion-scope"><option value="machine">整机与末端</option><option value="wrist">仅末端</option></select></label><label for="explosion-amount">分离程度 <output id="explosion-value">65%</output></label><input id="explosion-amount" type="range" min="0" max="100" value="65"><p>拖动模型旋转观察。收拢至 0% 可检查零件的装配位置。</p>
+<p id="explosion-part" role="status">点选零件查看名称</p>
+<button id="inspect-picked" type="button">查看所选部件尺寸</button></section>
+<section id="component-panel" class="inspect-content" hidden><form id="advice-form"><label for="advice">修改建议</label><textarea id="advice" rows="3" placeholder="记录此处需要调整的尺寸、装配或外形"></textarea><button type="submit">保存建议</button><span id="advice-status" role="status"></span></form>
+<div id="component-notes"></div><details id="review-records"><summary>建议与修改历史</summary><div class="review-actions"><button id="review-export" type="button">导出记录</button><label class="import-button">导入记录<input id="review-import" type="file" accept="application/json,.json"></label></div><div id="review-list"></div></details></section><div id="motion-panel"><div class="views" aria-label="相机视角"><button data-view="iso" aria-pressed="true">等轴</button><button data-view="top" aria-pressed="false">俯视</button><button data-view="side" aria-pressed="false">侧视</button><button data-view="wrist" aria-pressed="false">握持特写</button></div>
+<div class="stage-bottom"><span id="guide">拖动背景旋转视角，滚轮缩放。</span><label class="approach-toggle"><input type="checkbox" id="approach"> 显示中立位入手路径</label><label class="approach-toggle"><input type="checkbox" id="show-labels"> 显示部件名称</label><span id="endpoint" title="坐标原点为底座回转轴在桌面上的投影"></span></div>
+
 <div class="mode-controls"><nav id="modes" aria-label="运动模式">
 <button data-mode="elbow" aria-pressed="true">肘部运动</button>
 <button data-mode="planar" aria-pressed="false">平面运动</button>
@@ -24,20 +61,21 @@
 </nav>
 <button id="reset" type="button">恢复初始姿态</button></div>
 <div class="panel-heading"><h2>关节控制</h2><span id="active-count"></span></div>
+<div id="controls"></div>
+<label class="reverse"><input type="checkbox" id="backdrive"><span><strong>腕部反驱演示</strong><small id="reverse-help">拖动握把改变所选腕轴角度</small></span></label>
+<label class="reverse" id="backdrive-controls" hidden>反驱转轴 <select id="backdrive-axis"><option value="0">腕滚转</option><option value="1" selected>腕屈伸</option><option value="2">腕偏航</option></select></label>
+</div></div>
 <section class="display-settings" aria-label="患者屏幕">
 <label class="display-toggle"><input type="checkbox" id="show-display" aria-controls="display-controls"> 显示患者屏幕</label>
 <div id="display-controls" hidden>
-<p>沿滑轨向前为 X，向上为 Y，横向为 Z。位置以屏幕中心计，角度以面向肘侧的竖直屏幕为零位。</p>
-<div id="display-sliders"></div>
-<button id="copy-display" type="button">复制屏幕位姿</button>
-<p id="display-status" role="status"></p>
+<span id="display-time" aria-label="训练用时">00:00</span>
+<button id="display-timer" type="button">开始计时</button>
+<button id="display-reset" type="button">重置</button>
 </div>
 </section>
-<div id="controls"></div>
-<label class="reverse"><input type="checkbox" id="backdrive" disabled><span><strong>反驱演示</strong><small id="reverse-help">切换至复合运动后可用</small></span></label>
 
-</aside>
+</aside></details>
 </div>
-</main>
+</main><dialog id="drawing-dialog" aria-labelledby="enlarged-title"><header><strong id="enlarged-title"></strong><div><button type="button" id="sheet-minus" aria-label="缩小图面">−</button><output id="sheet-scale">100%</output><button type="button" id="sheet-plus" aria-label="放大图面">＋</button><button type="button" id="sheet-close">关闭</button></div></header><div class="sheet-scroll"><div id="sheet-content"></div></div></dialog>
 </body>
 </html>

@@ -1,0 +1,2 @@
+units("mm")
+ring_foot = box(26,18,78) | cut(cyl(92,32,segs=32,axis=x,at=(0,-69,91))) | cut(cyl(2.1,18,segs=32,axis=z,at=(0,0,-34)))

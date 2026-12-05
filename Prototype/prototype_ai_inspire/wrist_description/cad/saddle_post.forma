@@ -1,0 +1,6 @@
+units("mm")
+saddle_post = box(56,48,48) | cut(cyl(14,60,segs=32,axis=x,at=(0,0,0))) | cut(cyl(2.1,16,segs=32,axis=z,at=(-20,-17,-20)))
+ | cut(cyl(2.1,16,segs=32,axis=z,at=(-20,17,-20)))
+ | cut(cyl(2.1,16,segs=32,axis=z,at=(20,-17,-20)))
+ | cut(cyl(2.1,16,segs=32,axis=z,at=(20,17,-20))) | cut(cyl(2.1,16,segs=32,axis=z,at=(-18,0,20)))
+ | cut(cyl(2.1,16,segs=32,axis=z,at=(18,0,20)))

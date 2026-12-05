@@ -1,0 +1,185 @@
+<?xml version="1.0"?>
+<robot name="aura_wrist_C">
+  <material name="alloy"><color rgba="0.662745098 0.741176471 0.776470588 1"/></material>
+  <material name="dark"><color rgba="0.270588235 0.356862745 0.4 1"/></material>
+  <material name="shaft"><color rgba="0.568627451 0.635294118 0.68627451 1"/></material>
+  <material name="rubber"><color rgba="0.325490196 0.419607843 0.439215686 1"/></material>
+  <material name="motor"><color rgba="0.274509804 0.549019608 0.57254902 1"/></material>
+  <material name="bearing"><color rgba="0.450980392 0.509803922 0.560784314 1"/></material>
+  <material name="polymer"><color rgba="0.71372549 0.792156863 0.811764706 1"/></material>
+  <link name="mount">
+    <inertial><origin xyz="-0.0317847813 5.75939575e-12 0.0556967414"/><mass value="2.17202054"/><inertia ixx="0.00738425115" ixy="-1.29275093e-12" ixz="-0.00417394605" iyy="0.0313073575" iyz="-7.59729819e-13" izz="0.0274957025"/></inertial>
+    <visual name="adapter_0"><origin xyz="-0.049 0 -0.004" rpy="0 0 0"/><geometry><mesh filename="../meshes/adapter.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="adapter_0"><origin xyz="-0.049 0 -0.004" rpy="0 0 0"/><geometry><mesh filename="../meshes/adapter.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="roll_pedestal_1"><origin xyz="0.065 0 0.091" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_pedestal.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="roll_pedestal_1"><origin xyz="0.065 0 0.091" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_pedestal.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_post_2"><origin xyz="-0.154 0 0.054" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_post.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="saddle_post_2"><origin xyz="-0.154 0 0.054" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_post.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_shell_3"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_shell.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="saddle_shell_3"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_shell.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_liner_4"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_liner.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <collision name="saddle_liner_4"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_liner.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="roll_riser_5"><origin xyz="0.065 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_riser.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="roll_riser_5"><origin xyz="0.065 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_riser.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_riser_6"><origin xyz="-0.154 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_riser.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="saddle_riser_6"><origin xyz="-0.154 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_riser.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="nest_bearing_x_7"><origin xyz="0.054 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_bearing_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="nest_bearing_x_8"><origin xyz="0.076 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_bearing_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="motor_mount_x_9"><origin xyz="0.085 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="motor_mount_x_9"><origin xyz="0.085 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_x.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_x_10"><origin xyz="0.10895 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_x_10"><origin xyz="0.10895 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_x.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="roll">
+    <inertial><origin xyz="-0.0427216966 0.0379241626 0.000282215546"/><mass value="0.495122492"/><inertia ixx="0.00144440301" ixy="0.000418292079" ixz="-0.00000217682434" iyy="0.000551309147" iyz="0.00000529920653" izz="0.00188338269"/></inertial>
+    <visual name="nest_bearing_y_0"><origin xyz="-0.065 -0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_bearing_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="nest_bearing_y_1"><origin xyz="-0.065 0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_bearing_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="roll_spindle_2"><origin xyz="0.002 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_spindle.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="output_hub_x_3"><origin xyz="0.0201 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/output_hub_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="motor_mount_y_4"><origin xyz="-0.065 0.071 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="motor_mount_y_4"><origin xyz="-0.065 0.071 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_y.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_y_5"><origin xyz="-0.065 0.09495 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_y_5"><origin xyz="-0.065 0.09495 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_y.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="nest_outer_seg0"><origin xyz="-0.05182942 -0.06509442 0" rpy="0 0 0.54193241"/><geometry><box size="0.00351142 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg1"><origin xyz="-0.0488677 -0.06307962 0" rpy="0 0 0.65050497"/><geometry><box size="0.00366329 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg2"><origin xyz="-0.04600834 -0.06066457 0" rpy="0 0 0.74997505"/><geometry><box size="0.00383153 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg3"><origin xyz="-0.04326948 -0.0578646 0" rpy="0 0 0.84081741"/><geometry><box size="0.00401011 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg4"><origin xyz="-0.0406685 -0.05469747 0" rpy="0 0 0.92380028"/><geometry><box size="0.00419347 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg5"><origin xyz="-0.03822191 -0.05118328 0" rpy="0 0 0.99981915"/><geometry><box size="0.00437666 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg6"><origin xyz="-0.03594523 -0.04734434 0" rpy="0 0 1.06978887"/><geometry><box size="0.00455534 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg7"><origin xyz="-0.03385291 -0.04320498 0" rpy="0 0 1.13458255"/><geometry><box size="0.00472574 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg8"><origin xyz="-0.03195821 -0.03879149 0" rpy="0 0 1.19500277"/><geometry><box size="0.00488463 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg9"><origin xyz="-0.03027317 -0.03413187 0" rpy="0 0 1.25177268"/><geometry><box size="0.00502925 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg10"><origin xyz="-0.02880847 -0.02925567 0" rpy="0 0 1.30553837"/><geometry><box size="0.00515728 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg11"><origin xyz="-0.02757341 -0.02419385 0" rpy="0 0 1.35687693"/><geometry><box size="0.00526679 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg12"><origin xyz="-0.02657583 -0.01897851 0" rpy="0 0 1.40630704"/><geometry><box size="0.00535623 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg13"><origin xyz="-0.02582204 -0.01364275 0" rpy="0 0 1.45430028"/><geometry><box size="0.00542435 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg14"><origin xyz="-0.02531685 -0.00822043 0" rpy="0 0 1.50129226"/><geometry><box size="0.00547026 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg15"><origin xyz="-0.02506345 -0.00274595 0" rpy="0 0 1.5476934"/><geometry><box size="0.00549337 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg16"><origin xyz="-0.02506345 0.00274595 0" rpy="0 0 1.59389925"/><geometry><box size="0.00549337 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg17"><origin xyz="-0.02531685 0.00822043 0" rpy="0 0 1.6403004"/><geometry><box size="0.00547026 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg18"><origin xyz="-0.02582204 0.01364275 0" rpy="0 0 1.68729237"/><geometry><box size="0.00542435 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg19"><origin xyz="-0.02657583 0.01897851 0" rpy="0 0 1.73528561"/><geometry><box size="0.00535623 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg20"><origin xyz="-0.02757341 0.02419385 0" rpy="0 0 1.78471573"/><geometry><box size="0.00526679 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg21"><origin xyz="-0.02880847 0.02925567 0" rpy="0 0 1.83605429"/><geometry><box size="0.00515728 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg22"><origin xyz="-0.03027317 0.03413187 0" rpy="0 0 1.88981997"/><geometry><box size="0.00502925 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg23"><origin xyz="-0.03195821 0.03879149 0" rpy="0 0 1.94658988"/><geometry><box size="0.00488463 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg24"><origin xyz="-0.03385291 0.04320498 0" rpy="0 0 2.0070101"/><geometry><box size="0.00472574 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg25"><origin xyz="-0.03594523 0.04734434 0" rpy="0 0 2.07180378"/><geometry><box size="0.00455534 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg26"><origin xyz="-0.03822191 0.05118328 0" rpy="0 0 2.1417735"/><geometry><box size="0.00437666 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg27"><origin xyz="-0.0406685 0.05469747 0" rpy="0 0 2.21779238"/><geometry><box size="0.00419347 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg28"><origin xyz="-0.04326948 0.0578646 0" rpy="0 0 2.30077525"/><geometry><box size="0.00401011 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg29"><origin xyz="-0.04600834 0.06066457 0" rpy="0 0 2.3916176"/><geometry><box size="0.00383153 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg30"><origin xyz="-0.0488677 0.06307962 0" rpy="0 0 2.49108768"/><geometry><box size="0.00366329 0.012 0.018"/></geometry></collision>
+    <collision name="nest_outer_seg31"><origin xyz="-0.05182942 0.06509442 0" rpy="0 0 2.59966024"/><geometry><box size="0.00351142 0.012 0.018"/></geometry></collision>
+    <visual name="nest_outer_6"><origin xyz="-0.065 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_outer.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="nest_cover_seg0"><origin xyz="-0.04414669 -0.06385611 0.0196" rpy="0 0 0.65750154"/><geometry><box size="0.00374346 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg1"><origin xyz="-0.04124044 -0.06140891 0.0196" rpy="0 0 0.74091722"/><geometry><box size="0.00386186 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg2"><origin xyz="-0.03845498 -0.05864949 0.0196" rpy="0 0 0.81924902"/><geometry><box size="0.00398587 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg3"><origin xyz="-0.03580449 -0.05559189 0.0196" rpy="0 0 0.89279665"/><geometry><box size="0.00411257 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg4"><origin xyz="-0.03330243 -0.05225165 0.0196" rpy="0 0 0.96194075"/><geometry><box size="0.00423927 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg5"><origin xyz="-0.03096152 -0.04864575 0.0196" rpy="0 0 1.02710277"/><geometry><box size="0.00436351 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg6"><origin xyz="-0.02879368 -0.04479253 0.0196" rpy="0 0 1.08871671"/><geometry><box size="0.00448306 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg7"><origin xyz="-0.02680991 -0.04071158 0.0196" rpy="0 0 1.14721072"/><geometry><box size="0.00459596 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg8"><origin xyz="-0.02502031 -0.03642364 0.0196" rpy="0 0 1.2029963"/><geometry><box size="0.00470047 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg9"><origin xyz="-0.02343397 -0.03195052 0.0196" rpy="0 0 1.25646299"/><geometry><box size="0.00479509 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg10"><origin xyz="-0.02205897 -0.02731495 0.0196" rpy="0 0 1.30797664"/><geometry><box size="0.00487851 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg11"><origin xyz="-0.02090228 -0.02254051 0.0196" rpy="0 0 1.35788023"/><geometry><box size="0.00494966 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg12"><origin xyz="-0.01996979 -0.01765147 0.0196" rpy="0 0 1.4064961"/><geometry><box size="0.00500763 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg13"><origin xyz="-0.01926624 -0.01267269 0.0196" rpy="0 0 1.45412904"/><geometry><box size="0.00505172 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg14"><origin xyz="-0.01879522 -0.00762948 0.0196" rpy="0 0 1.50106994"/><geometry><box size="0.0050814 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg15"><origin xyz="-0.0185591 -0.00254748 0.0196" rpy="0 0 1.54759966"/><geometry><box size="0.00509633 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg16"><origin xyz="-0.0185591 0.00254748 0.0196" rpy="0 0 1.59399299"/><geometry><box size="0.00509633 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg17"><origin xyz="-0.01879522 0.00762948 0.0196" rpy="0 0 1.64052272"/><geometry><box size="0.0050814 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg18"><origin xyz="-0.01926624 0.01267269 0.0196" rpy="0 0 1.68746362"/><geometry><box size="0.00505172 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg19"><origin xyz="-0.01996979 0.01765147 0.0196" rpy="0 0 1.73509656"/><geometry><box size="0.00500763 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg20"><origin xyz="-0.02090228 0.02254051 0.0196" rpy="0 0 1.78371242"/><geometry><box size="0.00494966 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg21"><origin xyz="-0.02205897 0.02731495 0.0196" rpy="0 0 1.83361601"/><geometry><box size="0.00487851 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg22"><origin xyz="-0.02343397 0.03195052 0.0196" rpy="0 0 1.88512967"/><geometry><box size="0.00479509 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg23"><origin xyz="-0.02502031 0.03642364 0.0196" rpy="0 0 1.93859635"/><geometry><box size="0.00470047 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg24"><origin xyz="-0.02680991 0.04071158 0.0196" rpy="0 0 1.99438194"/><geometry><box size="0.00459596 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg25"><origin xyz="-0.02879368 0.04479253 0.0196" rpy="0 0 2.05287595"/><geometry><box size="0.00448306 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg26"><origin xyz="-0.03096152 0.04864575 0.0196" rpy="0 0 2.11448988"/><geometry><box size="0.00436351 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg27"><origin xyz="-0.03330243 0.05225165 0.0196" rpy="0 0 2.1796519"/><geometry><box size="0.00423927 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg28"><origin xyz="-0.03580449 0.05559189 0.0196" rpy="0 0 2.248796"/><geometry><box size="0.00411257 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg29"><origin xyz="-0.03845498 0.05864949 0.0196" rpy="0 0 2.32234363"/><geometry><box size="0.00398587 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg30"><origin xyz="-0.04124044 0.06140891 0.0196" rpy="0 0 2.40067543"/><geometry><box size="0.00386186 0.005 0.005"/></geometry></collision>
+    <collision name="nest_cover_seg31"><origin xyz="-0.04414669 0.06385611 0.0196" rpy="0 0 2.48409112"/><geometry><box size="0.00374346 0.005 0.005"/></geometry></collision>
+    <visual name="nest_cover_7"><origin xyz="-0.065 0 0.0196" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_cover.obj" scale="0.001 0.001 0.001"/></geometry><material name="polymer"/></visual>
+  </link>
+  <link name="pitch">
+    <inertial><origin xyz="2.84312032e-7 0.00740268069 -0.0542225795"/><mass value="0.520260292"/><inertia ixx="0.00135330928" ixy="-1.12523322e-8" ixz="-8.02040125e-9" iyy="0.000788144026" iyz="-0.000208828549" izz="0.000679903623"/></inertial>
+    <visual name="pitch_pin_reverse_0"><origin xyz="0 -0.0545 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_pin_reverse.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="pitch_pin_1"><origin xyz="0 0.0545 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_pin.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="nest_bearing_z_2"><origin xyz="0 0 -0.064" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_bearing_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="nest_bearing_z_3"><origin xyz="0 0 -0.056" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_bearing_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="output_hub_y_4"><origin xyz="0 0.0711 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/output_hub_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="motor_mount_z_5"><origin xyz="0 0 -0.073" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="motor_mount_z_5"><origin xyz="0 0 -0.073" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_z.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_z_6"><origin xyz="0 0 -0.09695" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_z_6"><origin xyz="0 0 -0.09695" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_z.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="nest_inner_seg0"><origin xyz="0 -0.04788443 -0.00303853" rpy="-1.53278096 0 0"/><geometry><box size="0.022 0.00608146 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg1"><origin xyz="0 -0.04742328 -0.00908633" rpy="-1.45645646 0 0"/><geometry><box size="0.022 0.00605809 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg2"><origin xyz="0 -0.04650541 -0.01504662" rpy="-1.3792485 0 0"/><geometry><box size="0.022 0.00601201 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg3"><origin xyz="0 -0.04513968 -0.02086201" rpy="-1.30056158 0 0"/><geometry><box size="0.022 0.00594446 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg4"><origin xyz="0 -0.04333922 -0.02647649" rpy="-1.21979269 0 0"/><geometry><box size="0.022 0.00585736 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg5"><origin xyz="0 -0.04112138 -0.03183598" rpy="-1.13633341 0 0"/><geometry><box size="0.022 0.00575326 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg6"><origin xyz="0 -0.03850752 -0.03688887" rpy="-1.04957771 0 0"/><geometry><box size="0.022 0.00563533 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg7"><origin xyz="0 -0.03552281 -0.0415865" rpy="-0.95893829 0 0"/><geometry><box size="0.022 0.00550737 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg8"><origin xyz="0 -0.032196 -0.04588363" rpy="-0.86387423 0 0"/><geometry><box size="0.022 0.00537377 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg9"><origin xyz="0 -0.02855912 -0.04973888" rpy="-0.76393289 0 0"/><geometry><box size="0.022 0.00523944 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg10"><origin xyz="0 -0.02464721 -0.05311512" rpy="-0.65880707 0 0"/><geometry><box size="0.022 0.00510966 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg11"><origin xyz="0 -0.02049792 -0.05597982" rpy="-0.54840503 0 0"/><geometry><box size="0.022 0.00498998 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg12"><origin xyz="0 -0.01615123 -0.05830542" rpy="-0.43292476 0 0"/><geometry><box size="0.022 0.0048859 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg13"><origin xyz="0 -0.011649 -0.06006949" rpy="-0.31291593 0 0"/><geometry><box size="0.022 0.00480254 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg14"><origin xyz="0 -0.00703458 -0.06125507" rpy="-0.18930637 0 0"/><geometry><box size="0.022 0.00474427 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg15"><origin xyz="0 -0.00235241 -0.06185073" rpy="-0.06337055 0 0"/><geometry><box size="0.022 0.00471429 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg16"><origin xyz="0 0.00235241 -0.06185073" rpy="0.06337055 0 0"/><geometry><box size="0.022 0.00471429 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg17"><origin xyz="0 0.00703458 -0.06125507" rpy="0.18930637 0 0"/><geometry><box size="0.022 0.00474427 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg18"><origin xyz="0 0.011649 -0.06006949" rpy="0.31291593 0 0"/><geometry><box size="0.022 0.00480254 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg19"><origin xyz="0 0.01615123 -0.05830542" rpy="0.43292476 0 0"/><geometry><box size="0.022 0.0048859 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg20"><origin xyz="0 0.02049792 -0.05597982" rpy="0.54840503 0 0"/><geometry><box size="0.022 0.00498998 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg21"><origin xyz="0 0.02464721 -0.05311512" rpy="0.65880707 0 0"/><geometry><box size="0.022 0.00510966 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg22"><origin xyz="0 0.02855912 -0.04973888" rpy="0.76393289 0 0"/><geometry><box size="0.022 0.00523944 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg23"><origin xyz="0 0.032196 -0.04588363" rpy="0.86387423 0 0"/><geometry><box size="0.022 0.00537377 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg24"><origin xyz="0 0.03552281 -0.0415865" rpy="0.95893829 0 0"/><geometry><box size="0.022 0.00550737 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg25"><origin xyz="0 0.03850752 -0.03688887" rpy="1.04957771 0 0"/><geometry><box size="0.022 0.00563533 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg26"><origin xyz="0 0.04112138 -0.03183598" rpy="1.13633341 0 0"/><geometry><box size="0.022 0.00575326 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg27"><origin xyz="0 0.04333922 -0.02647649" rpy="1.21979269 0 0"/><geometry><box size="0.022 0.00585736 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg28"><origin xyz="0 0.04513968 -0.02086201" rpy="1.30056158 0 0"/><geometry><box size="0.022 0.00594446 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg29"><origin xyz="0 0.04650541 -0.01504662" rpy="1.3792485 0 0"/><geometry><box size="0.022 0.00601201 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg30"><origin xyz="0 0.04742328 -0.00908633" rpy="1.45645646 0 0"/><geometry><box size="0.022 0.00605809 0.012"/></geometry></collision>
+    <collision name="nest_inner_seg31"><origin xyz="0 0.04788443 -0.00303853" rpy="1.53278096 0 0"/><geometry><box size="0.022 0.00608146 0.012"/></geometry></collision>
+    <visual name="nest_inner_7"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_inner.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+  </link>
+  <link name="yaw">
+    <inertial><origin xyz="-0.0279964535 0.00000208545176 0.0247392028"/><mass value="0.29257704"/><inertia ixx="0.000442338033" ixy="-1.70821706e-8" ixz="0.00018720136" iyy="0.000577171269" iyz="3.26329964e-8" izz="0.000162044686"/></inertial>
+    <visual name="yaw_spindle_0"><origin xyz="0 0 -0.013" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_spindle.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="nest_palm_1"><origin xyz="-0.022 0 0.0046" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_palm.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="nest_palm_1"><origin xyz="-0.022 0 0.0046" rpy="0 0 0"/><geometry><mesh filename="../meshes/nest_palm.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="grip_core_2"><origin xyz="-0.045 0 0.0546" rpy="0 0 0"/><geometry><mesh filename="../meshes/grip_core.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="grip_sleeve_3"><origin xyz="-0.045 0 0.0546" rpy="0 0 0"/><geometry><mesh filename="../meshes/grip_sleeve.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <collision name="grip_sleeve_3"><origin xyz="-0.045 0 0.0546" rpy="0 0 0"/><geometry><mesh filename="../meshes/grip_sleeve.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="output_hub_z_4"><origin xyz="0 0 -0.0251" rpy="0 0 0"/><geometry><mesh filename="../meshes/output_hub_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+  </link>
+  <joint name="wrist_roll" type="revolute">
+    <parent link="mount"/><child link="roll"/>
+    <origin xyz="0.065 0 0.13" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="-0.523598776" upper="0.523598776" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <joint name="wrist_pitch" type="revolute">
+    <parent link="roll"/><child link="pitch"/>
+    <origin xyz="-0.065 0 0" rpy="0 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-0.20943951" upper="0.20943951" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <joint name="wrist_yaw" type="revolute">
+    <parent link="pitch"/><child link="yaw"/>
+    <origin xyz="0 0 -0.048" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-0.436332313" upper="0.436332313" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <link name="grip_tcp"/>
+  <joint name="tool_center" type="fixed"><parent link="yaw"/><child link="grip_tcp"/><origin xyz="-0.045 0 0.0546"/></joint>
+</robot>

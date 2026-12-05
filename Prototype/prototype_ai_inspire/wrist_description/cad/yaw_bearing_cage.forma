@@ -1,0 +1,2 @@
+units("mm")
+yaw_bearing_cage = cyl(87,16,segs=96,axis=z,at=(0,0,0)) | cut(cyl(83.73,20,segs=96,axis=z,at=(0,0,0)))

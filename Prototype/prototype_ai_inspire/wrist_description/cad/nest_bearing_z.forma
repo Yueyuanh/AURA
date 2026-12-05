@@ -1,0 +1,2 @@
+units("mm")
+nest_bearing_z = cyl(14,8,segs=32,axis=z,at=(0,0,0)) | cut(cyl(6.08,12,segs=32,axis=z,at=(0,0,0)))

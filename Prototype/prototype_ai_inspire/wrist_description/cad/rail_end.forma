@@ -1,0 +1,4 @@
+units("mm")
+rail_end = box(12,157,25) | cut(cyl(8.12,16,segs=32,axis=x,at=(0,-62,0)))
+ | cut(cyl(8.12,16,segs=32,axis=x,at=(0,62,0))) | cut(cyl(2.75,42,segs=32,axis=z,at=(0,-38,0)))
+ | cut(cyl(2.75,42,segs=32,axis=z,at=(0,38,0)))

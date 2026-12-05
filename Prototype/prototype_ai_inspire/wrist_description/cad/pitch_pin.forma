@@ -1,0 +1,2 @@
+units("mm")
+pitch_pin = cyl(6,32,segs=32,axis=y,at=(0,4,0)) | cut(box(8,16,16,at=(9,19,0))) | add(cyl(9,3,segs=32,axis=y,at=(0,-11.02,0)))

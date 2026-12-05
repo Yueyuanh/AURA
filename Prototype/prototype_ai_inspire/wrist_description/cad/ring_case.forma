@@ -1,0 +1,2 @@
+units("mm")
+ring_case = cyl(92,18,segs=32,axis=x,at=(0,0,0)) | cut(cyl(80,22,segs=32,axis=x,at=(0,0,0)))

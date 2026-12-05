@@ -1,0 +1,4 @@
+units("mm")
+linear_tensioner = box(32,46,4) | cut(cyl(2.25,8,segs=32,axis=z,at=(0,0,0))) | cut(box(6,4.5,8,at=(0,-15,0))) | cut(cyl(2.25,8,segs=32,axis=z,at=(-3,-15,0)))
+ | cut(cyl(2.25,8,segs=32,axis=z,at=(3,-15,0))) | cut(box(6,4.5,8,at=(0,15,0))) | cut(cyl(2.25,8,segs=32,axis=z,at=(-3,15,0)))
+ | cut(cyl(2.25,8,segs=32,axis=z,at=(3,15,0)))

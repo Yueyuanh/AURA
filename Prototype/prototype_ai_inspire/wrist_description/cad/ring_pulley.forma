@@ -1,0 +1,2 @@
+units("mm")
+ring_pulley = cyl(80,10,segs=32,axis=x,at=(0,0,0)) | cut(cyl(69,14,segs=32,axis=x,at=(0,0,0))) | cut(cyl(76.05,6,segs=32,axis=x,at=(4,0,0)))

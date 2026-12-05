@@ -1,0 +1,8 @@
+units("mm")
+slide_body = box(100,147,26) | cut(cyl(8.12,104,segs=32,axis=x,at=(0,-62,-3)))
+ | cut(cyl(8.12,104,segs=32,axis=x,at=(0,62,-3))) | cut(cyl(2.1,13,segs=32,axis=z,at=(-36,-52,9)))
+ | cut(cyl(2.1,13,segs=32,axis=z,at=(-36,52,9)))
+ | cut(cyl(2.1,13,segs=32,axis=z,at=(36,-52,9)))
+ | cut(cyl(2.1,13,segs=32,axis=z,at=(36,52,9))) | cut(cyl(1.7,30,segs=32,axis=z,at=(-10,20.15,0)))
+ | cut(cyl(1.7,30,segs=32,axis=z,at=(10,20.15,0))) | cut(cyl(3.1,6,segs=32,axis=z,at=(-10,20.15,12)))
+ | cut(cyl(3.1,6,segs=32,axis=z,at=(10,20.15,12)))

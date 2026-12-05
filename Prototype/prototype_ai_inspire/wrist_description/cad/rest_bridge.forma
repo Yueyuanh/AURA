@@ -1,0 +1,5 @@
+units("mm")
+rest_bridge = box(46,142,10) | cut(cyl(2.75,14,segs=32,axis=z,at=(0,-62,0)))
+ | cut(cyl(2.75,14,segs=32,axis=z,at=(0,62,0)))
+ | cut(cyl(2.75,14,segs=32,axis=z,at=(-18,0,0)))
+ | cut(cyl(2.75,14,segs=32,axis=z,at=(18,0,0)))

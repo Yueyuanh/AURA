@@ -1,0 +1,2 @@
+units("mm")
+roll_driver = cyl(16,10,segs=32,axis=x,at=(0,0,0)) | cut(cyl(6.03,14,segs=32,axis=x,at=(0,0,0)))

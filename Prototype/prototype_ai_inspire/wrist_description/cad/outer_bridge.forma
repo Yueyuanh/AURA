@@ -1,0 +1,8 @@
+units("mm")
+outer_bridge = box(8,116,36) | cut(cyl(2.1,14,segs=32,axis=y,at=(0,-55,-9)))
+ | cut(cyl(2.1,14,segs=32,axis=y,at=(0,-55,9)))
+ | cut(cyl(2.1,14,segs=32,axis=y,at=(0,55,-9)))
+ | cut(cyl(2.1,14,segs=32,axis=y,at=(0,55,9))) | cut(cyl(2.1,12,segs=32,axis=x,at=(0,-9,-9)))
+ | cut(cyl(2.1,12,segs=32,axis=x,at=(0,-9,9)))
+ | cut(cyl(2.1,12,segs=32,axis=x,at=(0,9,-9)))
+ | cut(cyl(2.1,12,segs=32,axis=x,at=(0,9,9)))

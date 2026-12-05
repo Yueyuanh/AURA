@@ -1,0 +1,5 @@
+units("mm")
+nest_palm = box(77,32,8) | cut(cyl(2.75,12,segs=32,axis=z,at=(15,-7,0)))
+ | cut(cyl(2.75,12,segs=32,axis=z,at=(15,7,0)))
+ | cut(cyl(2.75,12,segs=32,axis=z,at=(29,-7,0)))
+ | cut(cyl(2.75,12,segs=32,axis=z,at=(29,7,0))) | cut(cyl(3.3,12,segs=32,axis=z,at=(-23,0,0)))

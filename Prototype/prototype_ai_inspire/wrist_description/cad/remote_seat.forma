@@ -1,0 +1,5 @@
+units("mm")
+remote_seat = box(52,12,54) | cut(cyl(16,16,segs=32,axis=y,at=(0,0,0))) | cut(cyl(1.7,16,segs=32,axis=y,at=(-14.495,0,-14.495)))
+ | cut(cyl(1.7,16,segs=32,axis=y,at=(-14.495,0,14.495)))
+ | cut(cyl(1.7,16,segs=32,axis=y,at=(14.495,0,-14.495)))
+ | cut(cyl(1.7,16,segs=32,axis=y,at=(14.495,0,14.495)))

@@ -1,0 +1,2 @@
+units("mm")
+crank = box(19,8,39) | cut(cyl(4.04,12,segs=32,axis=y,at=(0,0,-11))) | cut(cyl(6.04,12,segs=32,axis=y,at=(0,0,11)))

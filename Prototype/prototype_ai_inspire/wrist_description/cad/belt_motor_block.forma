@@ -1,0 +1,6 @@
+units("mm")
+belt_motor_block = box(14,52,56) | cut(cyl(16,18,segs=32,axis=x,at=(0,0,0))) | cut(cyl(1.7,18,segs=32,axis=x,at=(0,-14.495,-14.495)))
+ | cut(cyl(1.7,18,segs=32,axis=x,at=(0,-14.495,14.495)))
+ | cut(cyl(1.7,18,segs=32,axis=x,at=(0,14.495,-14.495)))
+ | cut(cyl(1.7,18,segs=32,axis=x,at=(0,14.495,14.495))) | cut(cyl(2.1,12,segs=32,axis=z,at=(0,-17,-24)))
+ | cut(cyl(2.1,12,segs=32,axis=z,at=(0,17,-24)))

@@ -1,0 +1,2 @@
+units("mm")
+pitch_wheel = cyl(18,10,segs=32,axis=y,at=(0,0,0)) | cut(cyl(6.03,14,segs=32,axis=y,at=(0,0,0)))

@@ -1,0 +1,5 @@
+units("mm")
+drive_block = box(14,52,54) | cut(cyl(16,18,segs=32,axis=x,at=(0,0,0))) | cut(cyl(1.7,18,segs=32,axis=x,at=(0,-14.495,-14.495)))
+ | cut(cyl(1.7,18,segs=32,axis=x,at=(0,-14.495,14.495)))
+ | cut(cyl(1.7,18,segs=32,axis=x,at=(0,14.495,-14.495)))
+ | cut(cyl(1.7,18,segs=32,axis=x,at=(0,14.495,14.495)))

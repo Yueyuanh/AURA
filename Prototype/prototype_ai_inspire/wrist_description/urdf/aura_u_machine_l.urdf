@@ -1,0 +1,448 @@
+<?xml version="1.0"?>
+<robot name="aura_machine_L">
+  <material name="alloy"><color rgba="0.662745098 0.741176471 0.776470588 1"/></material>
+  <material name="dark"><color rgba="0.270588235 0.356862745 0.4 1"/></material>
+  <material name="shaft"><color rgba="0.568627451 0.635294118 0.68627451 1"/></material>
+  <material name="rubber"><color rgba="0.325490196 0.419607843 0.439215686 1"/></material>
+  <material name="motor"><color rgba="0.274509804 0.549019608 0.57254902 1"/></material>
+  <material name="bearing"><color rgba="0.450980392 0.509803922 0.560784314 1"/></material>
+  <material name="polymer"><color rgba="0.71372549 0.792156863 0.811764706 1"/></material>
+
+  <!-- Proximal inertias are placeholders for kinematic integration. -->
+  <link name="base_link">
+    <visual><origin xyz="0 0 0.0465" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_seat.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual><collision><origin xyz="0 0 0.0465" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_seat.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0 0.063" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_outer.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual><collision><origin xyz="0 0 0.063" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_outer.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0 0.063" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_cage.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual><collision><origin xyz="0 0 0.063" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_cage.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="0.275 0 0.018" rpy="0 0 0"/><geometry><box size="0.75 0.31 0.032"/></geometry><material name="dark"/></visual><collision><origin xyz="0.275 0 0.018" rpy="0 0 0"/><geometry><box size="0.75 0.31 0.032"/></geometry></collision>
+    <visual><origin xyz="0 0 0.03585" rpy="0 0 0"/><geometry><cylinder radius="0.049" length="0.0617"/></geometry><material name="motor"/></visual><collision><origin xyz="0 0 0.03585" rpy="0 0 0"/><geometry><cylinder radius="0.049" length="0.0617"/></geometry></collision>
+  </link>
+  <link name="arm_yaw_link">
+    <inertial><origin xyz="0 -0.15115 0"/><mass value="0.95"/><inertia ixx="0.0010616954583333334" ixy="0" ixz="0" iyy="0.0015206333333333336" iyz="0" izz="0.0010616954583333334"/></inertial>
+    <visual><origin xyz="0 0 -0.219" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_inner.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual><collision><origin xyz="0 0 -0.219" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_inner.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0 -0.20715" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_carrier.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual><collision><origin xyz="0 0 -0.20715" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_bearing_carrier.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0 -0.21030000000000001" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_rotary_flange.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual><collision><origin xyz="0 0 -0.21030000000000001" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_rotary_flange.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="-0.043 0 -0.1983" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_base_bridge.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual><collision><origin xyz="-0.043 0 -0.1983" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_base_bridge.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 -0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drive_upright.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual><collision><origin xyz="0 -0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drive_upright.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 -0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_bearing.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual><collision><origin xyz="0 -0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_bearing.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_upright.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual><collision><origin xyz="0 0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_upright.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_bearing.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual><collision><origin xyz="0 0.107 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_bearing.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 -0.121 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_motor_collar.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual><collision><origin xyz="0 -0.121 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_motor_collar.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0.117 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_end_disk.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual><collision><origin xyz="0 0.117 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_end_disk.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0.1245 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_end_cap.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual><collision><origin xyz="0 0.1245 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_end_cap.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual><origin xyz="0 -0.15115 0" rpy="1.57079633 0 0"/><geometry><cylinder radius="0.049" length="0.0617"/></geometry><material name="motor"/></visual><collision><origin xyz="0 -0.15115 0" rpy="1.57079633 0 0"/><geometry><cylinder radius="0.049" length="0.0617"/></geometry></collision>
+  </link>
+  <joint name="arm_yaw" type="revolute">
+    <parent link="base_link"/><child link="arm_yaw_link"/><origin xyz="0 0 0.282"/>
+    <axis xyz="0 0 1"/><limit lower="-1.134464" upper="1.134464" effort="20" velocity="0.35"/>
+  </joint>
+  <link name="arm_rail_link">
+    <inertial><origin xyz="0.23943185298621747 0 -0.1856232771822358"/><mass value="1.306"/><inertia ixx="0.0023935666107069934" ixy="0" ixz="-0.0007816355283307809" iyy="0.028629455712289437" iyz="0" izz="0.03046833001824911"/></inertial>
+    <visual><origin xyz="0 -0.0695 0" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/elbow_drum.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual><collision><origin xyz="0 -0.0695 0" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/elbow_drum.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 -0.083 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drop_arm.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual><collision><origin xyz="0 -0.083 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drop_arm.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 -0.10025 0" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/elbow_journal.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual><collision><origin xyz="0 -0.10025 0" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/elbow_journal.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0.0695 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drum.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual><collision><origin xyz="0 0.0695 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drum.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0.083 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drop_arm.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual><collision><origin xyz="0 0.083 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_drop_arm.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 0.10025 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_journal.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual><collision><origin xyz="0 0.10025 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/elbow_journal.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+<visual><origin xyz="0 -0.11665 0" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/elbow_drive_hub.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual><collision><origin xyz="0 -0.11665 0" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/elbow_drive_hub.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="rail_beam"><origin xyz="0.272 0 -0.18"/><geometry><mesh filename="../meshes/rail_beam.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <visual name="linear_cover"><origin xyz="0.272 0 -0.1625"/><geometry><mesh filename="../meshes/linear_cover.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <visual name="linear_motor_4310"><origin xyz="0.133 0 -0.204"/><geometry><mesh filename="../meshes/linear_motor_4310.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <visual name="linear_motor_mount"><origin xyz="0.133 0 -0.18"/><geometry><mesh filename="../meshes/linear_motor_mount.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <visual name="linear_mount_spacer"><origin xyz="0.133 -0.055 -0.18625"/><geometry><mesh filename="../meshes/linear_mount_spacer.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <visual name="linear_mount_spacer"><origin xyz="0.133 0.055 -0.18625"/><geometry><mesh filename="../meshes/linear_mount_spacer.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <visual name="linear_drive_pulley"><origin xyz="0.133 0 -0.17225"/><geometry><mesh filename="../meshes/linear_drive_pulley.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="linear_idler_pulley"><origin xyz="0.513 0 -0.17225"/><geometry><mesh filename="../meshes/linear_idler_pulley.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="linear_idler_pin"><origin xyz="0.513 0 -0.1765"/><geometry><mesh filename="../meshes/linear_idler_pin.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <visual name="linear_belt"><origin xyz="0.133 0 -0.17225"/><geometry><mesh filename="../meshes/linear_belt.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <visual name="linear_tensioner"><origin xyz="0.513 0 -0.1885"/><geometry><mesh filename="../meshes/linear_tensioner.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <!-- Keep the beam cavity open in the collision model. Mount interfaces are checked with the CAD meshes. -->
+    <collision><origin xyz="0.272 -0.0735 -0.180"/><geometry><box size="0.534 0.010 0.033"/></geometry></collision><collision><origin xyz="0.272 0.0735 -0.180"/><geometry><box size="0.534 0.010 0.033"/></geometry></collision>
+    <collision><origin xyz="0.053750000000000006 0 -0.1935"/><geometry><box size="0.0975 0.137 0.006"/></geometry></collision>
+    <collision><origin xyz="0.35125 0 -0.1935"/><geometry><box size="0.37549999999999994 0.137 0.006"/></geometry></collision>
+    <collision><origin xyz="0.133 0 -0.204"/><geometry><cylinder radius="0.0285" length="0.045"/></geometry></collision>
+  </link>
+  <joint name="elbow_pitch" type="revolute">
+    <parent link="arm_yaw_link"/><child link="arm_rail_link"/>
+    <axis xyz="0 -1 0"/><limit lower="0" upper="1.134464" effort="20" velocity="0.35"/>
+  </joint>
+  <!-- Belt thrust and speed require a confirmed motor, pulley and transmission efficiency. -->
+  <joint name="arm_linear" type="prismatic">
+    <parent link="arm_rail_link"/><child link="mount"/><origin xyz="0.167 0 -0.119"/>
+    <axis xyz="1 0 0"/><limit lower="0" upper="0.18" effort="0" velocity="0.03"/>
+  </joint>
+  <link name="mount">
+    <visual name="slide_body"><origin xyz="0 0 -0.029"/><geometry><mesh filename="../meshes/slide_body.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <visual name="slide_belt_clamp"><origin xyz="0 0.020149999999999998 -0.0495"/><geometry><mesh filename="../meshes/slide_belt_clamp.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <inertial><origin xyz="-0.0911087207 1.1638184e-10 0.0512656732"/><mass value="1.47999689"/><inertia ixx="0.0103234462" ixy="4.78137395e-12" ixz="0.00115505277" iyy="0.0126238244" iyz="-2.71227414e-11" izz="0.00957259782"/></inertial>
+    <visual name="ring_adapter_0"><origin xyz="-0.049 0 -0.004" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_adapter.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="ring_adapter_0"><origin xyz="-0.049 0 -0.004" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_adapter.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <collision name="ring_case_seg0"><origin xyz="-0.1 0.08563213 0.13561263" rpy="1.63624617 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg1"><origin xyz="-0.1 0.08416694 0.14674185" rpy="1.76714587 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg2"><origin xyz="-0.1 0.08126163 0.15758461" rpy="1.89804556 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg3"><origin xyz="-0.1 0.07696591 0.16795539" rpy="2.02894526 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg4"><origin xyz="-0.1 0.07135329 0.17767674" rpy="2.15984495 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg5"><origin xyz="-0.1 0.06451979 0.18658233" rpy="2.29074464 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg6"><origin xyz="-0.1 0.05658233 0.19451979" rpy="2.42164434 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg7"><origin xyz="-0.1 0.04767674 0.20135329" rpy="2.55254403 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg8"><origin xyz="-0.1 0.03795539 0.20696591" rpy="2.68344372 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg9"><origin xyz="-0.1 0.02758461 0.21126163" rpy="2.81434342 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg10"><origin xyz="-0.1 0.01674185 0.21416694" rpy="2.94524311 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg11"><origin xyz="-0.1 0.00561263 0.21563213" rpy="3.07614281 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg12"><origin xyz="-0.1 -0.00561263 0.21563213" rpy="-3.07614281 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg13"><origin xyz="-0.1 -0.01674185 0.21416694" rpy="-2.94524311 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg14"><origin xyz="-0.1 -0.02758461 0.21126163" rpy="-2.81434342 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg15"><origin xyz="-0.1 -0.03795539 0.20696591" rpy="-2.68344372 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg16"><origin xyz="-0.1 -0.04767674 0.20135329" rpy="-2.55254403 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg17"><origin xyz="-0.1 -0.05658233 0.19451979" rpy="-2.42164434 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg18"><origin xyz="-0.1 -0.06451979 0.18658233" rpy="-2.29074464 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg19"><origin xyz="-0.1 -0.07135329 0.17767674" rpy="-2.15984495 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg20"><origin xyz="-0.1 -0.07696591 0.16795539" rpy="-2.02894526 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg21"><origin xyz="-0.1 -0.08126163 0.15758461" rpy="-1.89804556 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg22"><origin xyz="-0.1 -0.08416694 0.14674185" rpy="-1.76714587 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg23"><origin xyz="-0.1 -0.08563213 0.13561263" rpy="-1.63624617 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg24"><origin xyz="-0.1 -0.08563213 0.12438737" rpy="-1.50534648 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg25"><origin xyz="-0.1 -0.08416694 0.11325815" rpy="-1.37444679 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg26"><origin xyz="-0.1 -0.08126163 0.10241539" rpy="-1.24354709 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg27"><origin xyz="-0.1 -0.07696591 0.09204461" rpy="-1.1126474 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg28"><origin xyz="-0.1 -0.07135329 0.08232326" rpy="-0.9817477 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg29"><origin xyz="-0.1 -0.06451979 0.07341767" rpy="-0.85084801 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg30"><origin xyz="-0.1 -0.05658233 0.06548021" rpy="-0.71994832 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg31"><origin xyz="-0.1 -0.04767674 0.05864671" rpy="-0.58904862 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg32"><origin xyz="-0.1 -0.03795539 0.05303409" rpy="-0.45814893 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg33"><origin xyz="-0.1 -0.02758461 0.04873837" rpy="-0.32724923 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg34"><origin xyz="-0.1 -0.01674185 0.04583306" rpy="-0.19634954 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg35"><origin xyz="-0.1 -0.00561263 0.04436787" rpy="-0.06544985 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg36"><origin xyz="-0.1 0.00561263 0.04436787" rpy="0.06544985 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg37"><origin xyz="-0.1 0.01674185 0.04583306" rpy="0.19634954 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg38"><origin xyz="-0.1 0.02758461 0.04873837" rpy="0.32724923 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg39"><origin xyz="-0.1 0.03795539 0.05303409" rpy="0.45814893 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg40"><origin xyz="-0.1 0.04767674 0.05864671" rpy="0.58904862 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg41"><origin xyz="-0.1 0.05658233 0.06548021" rpy="0.71994832 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg42"><origin xyz="-0.1 0.06451979 0.07341767" rpy="0.85084801 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg43"><origin xyz="-0.1 0.07135329 0.08232326" rpy="0.9817477 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg44"><origin xyz="-0.1 0.07696591 0.09204461" rpy="1.1126474 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg45"><origin xyz="-0.1 0.08126163 0.10241539" rpy="1.24354709 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg46"><origin xyz="-0.1 0.08416694 0.11325815" rpy="1.37444679 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <collision name="ring_case_seg47"><origin xyz="-0.1 0.08563213 0.12438737" rpy="1.50534648 0 0"/><geometry><box size="0.018 0.01124934 0.012"/></geometry></collision>
+    <visual name="ring_case_1"><origin xyz="-0.1 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_case.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="ring_race_seg0"><origin xyz="-0.1 0.07766635 0.13509052" rpy="1.63624617 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg1"><origin xyz="-0.1 0.07633746 0.14518446" rpy="1.76714587 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg2"><origin xyz="-0.1 0.07370241 0.1550186" rpy="1.89804556 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg3"><origin xyz="-0.1 0.06980629 0.16442465" rpy="2.02894526 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg4"><origin xyz="-0.1 0.06471577 0.1732417" rpy="2.15984495 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg5"><origin xyz="-0.1 0.05851794 0.18131886" rpy="2.29074464 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg6"><origin xyz="-0.1 0.05131886 0.18851794" rpy="2.42164434 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg7"><origin xyz="-0.1 0.0432417 0.19471577" rpy="2.55254403 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg8"><origin xyz="-0.1 0.03442465 0.19980629" rpy="2.68344372 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg9"><origin xyz="-0.1 0.0250186 0.20370241" rpy="2.81434342 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg10"><origin xyz="-0.1 0.01518446 0.20633746" rpy="2.94524311 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg11"><origin xyz="-0.1 0.00509052 0.20766635" rpy="3.07614281 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg12"><origin xyz="-0.1 -0.00509052 0.20766635" rpy="-3.07614281 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg13"><origin xyz="-0.1 -0.01518446 0.20633746" rpy="-2.94524311 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg14"><origin xyz="-0.1 -0.0250186 0.20370241" rpy="-2.81434342 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg15"><origin xyz="-0.1 -0.03442465 0.19980629" rpy="-2.68344372 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg16"><origin xyz="-0.1 -0.0432417 0.19471577" rpy="-2.55254403 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg17"><origin xyz="-0.1 -0.05131886 0.18851794" rpy="-2.42164434 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg18"><origin xyz="-0.1 -0.05851794 0.18131886" rpy="-2.29074464 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg19"><origin xyz="-0.1 -0.06471577 0.1732417" rpy="-2.15984495 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg20"><origin xyz="-0.1 -0.06980629 0.16442465" rpy="-2.02894526 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg21"><origin xyz="-0.1 -0.07370241 0.1550186" rpy="-1.89804556 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg22"><origin xyz="-0.1 -0.07633746 0.14518446" rpy="-1.76714587 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg23"><origin xyz="-0.1 -0.07766635 0.13509052" rpy="-1.63624617 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg24"><origin xyz="-0.1 -0.07766635 0.12490948" rpy="-1.50534648 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg25"><origin xyz="-0.1 -0.07633746 0.11481554" rpy="-1.37444679 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg26"><origin xyz="-0.1 -0.07370241 0.1049814" rpy="-1.24354709 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg27"><origin xyz="-0.1 -0.06980629 0.09557535" rpy="-1.1126474 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg28"><origin xyz="-0.1 -0.06471577 0.0867583" rpy="-0.9817477 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg29"><origin xyz="-0.1 -0.05851794 0.07868114" rpy="-0.85084801 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg30"><origin xyz="-0.1 -0.05131886 0.07148206" rpy="-0.71994832 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg31"><origin xyz="-0.1 -0.0432417 0.06528423" rpy="-0.58904862 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg32"><origin xyz="-0.1 -0.03442465 0.06019371" rpy="-0.45814893 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg33"><origin xyz="-0.1 -0.0250186 0.05629759" rpy="-0.32724923 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg34"><origin xyz="-0.1 -0.01518446 0.05366254" rpy="-0.19634954 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg35"><origin xyz="-0.1 -0.00509052 0.05233365" rpy="-0.06544985 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg36"><origin xyz="-0.1 0.00509052 0.05233365" rpy="0.06544985 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg37"><origin xyz="-0.1 0.01518446 0.05366254" rpy="0.19634954 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg38"><origin xyz="-0.1 0.0250186 0.05629759" rpy="0.32724923 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg39"><origin xyz="-0.1 0.03442465 0.06019371" rpy="0.45814893 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg40"><origin xyz="-0.1 0.0432417 0.06528423" rpy="0.58904862 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg41"><origin xyz="-0.1 0.05131886 0.07148206" rpy="0.71994832 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg42"><origin xyz="-0.1 0.05851794 0.07868114" rpy="0.85084801 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg43"><origin xyz="-0.1 0.06471577 0.0867583" rpy="0.9817477 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg44"><origin xyz="-0.1 0.06980629 0.09557535" rpy="1.1126474 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg45"><origin xyz="-0.1 0.07370241 0.1049814" rpy="1.24354709 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg46"><origin xyz="-0.1 0.07633746 0.11481554" rpy="1.37444679 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <collision name="ring_race_seg47"><origin xyz="-0.1 0.07766635 0.12490948" rpy="1.50534648 0 0"/><geometry><box size="0.016 0.01020289 0.004"/></geometry></collision>
+    <visual name="ring_race_2"><origin xyz="-0.1 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_race.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="roll_coupler_3"><origin xyz="-0.127 0 0.028" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_coupler.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <collision name="roll_belt_seg0"><origin xyz="-0.12 0.06611571 0.08398784" rpy="0.96280455 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg1"><origin xyz="-0.12 0.0719101 0.09370478" rpy="1.10337153 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg2"><origin xyz="-0.12 0.07628596 0.1041377" rpy="1.2439385 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg3"><origin xyz="-0.12 0.07915695 0.1150808" rpy="1.38450547 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg4"><origin xyz="-0.12 0.08046645 0.1263182" rpy="1.52507245 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg5"><origin xyz="-0.12 0.08018863 0.13762822" rpy="1.66563942 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg6"><origin xyz="-0.12 0.07832895 0.14878777" rpy="1.8062064 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg7"><origin xyz="-0.12 0.07492412 0.1595767" rpy="1.94677337 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg8"><origin xyz="-0.12 0.07004129 0.16978219" rpy="2.08734035 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg9"><origin xyz="-0.12 0.06377679 0.17920291" rpy="2.22790732 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg10"><origin xyz="-0.12 0.05625419 0.18765302" rpy="2.36847429 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg11"><origin xyz="-0.12 0.04762189 0.19496584" rpy="2.50904127 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg12"><origin xyz="-0.12 0.03805018 0.20099711" rpy="2.64960824 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg13"><origin xyz="-0.12 0.02772786 0.20562785" rpy="2.79017522 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg14"><origin xyz="-0.12 0.01685857 0.20876671" rpy="2.93074219 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg15"><origin xyz="-0.12 0.00565672 0.21035177" rpy="3.07130917 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg16"><origin xyz="-0.12 -0.00565672 0.21035177" rpy="-3.07130917 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg17"><origin xyz="-0.12 -0.01685857 0.20876671" rpy="-2.93074219 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg18"><origin xyz="-0.12 -0.02772786 0.20562785" rpy="-2.79017522 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg19"><origin xyz="-0.12 -0.03805018 0.20099711" rpy="-2.64960824 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg20"><origin xyz="-0.12 -0.04762189 0.19496584" rpy="-2.50904127 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg21"><origin xyz="-0.12 -0.05625419 0.18765302" rpy="-2.36847429 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg22"><origin xyz="-0.12 -0.06377679 0.17920291" rpy="-2.22790732 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg23"><origin xyz="-0.12 -0.07004129 0.16978219" rpy="-2.08734035 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg24"><origin xyz="-0.12 -0.07492412 0.1595767" rpy="-1.94677337 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg25"><origin xyz="-0.12 -0.07832895 0.14878777" rpy="-1.8062064 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg26"><origin xyz="-0.12 -0.08018863 0.13762822" rpy="-1.66563942 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg27"><origin xyz="-0.12 -0.08046645 0.1263182" rpy="-1.52507245 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg28"><origin xyz="-0.12 -0.07915695 0.1150808" rpy="-1.38450547 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg29"><origin xyz="-0.12 -0.07628596 0.1041377" rpy="-1.2439385 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg30"><origin xyz="-0.12 -0.0719101 0.09370478" rpy="-1.10337153 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg31"><origin xyz="-0.12 -0.06611571 0.08398784" rpy="-0.96280455 0 0"/><geometry><box size="0.009 0.01134144 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg32"><origin xyz="-0.12 -0.03795948 0.04841176" rpy="-0.89252106 0 0"/><geometry><box size="0.009 0.07942292 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg33"><origin xyz="-0.12 -0.01263398 0.01702014" rpy="-0.85533269 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg34"><origin xyz="-0.12 -0.01178316 0.01611169" rpy="-0.78095593 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg35"><origin xyz="-0.12 -0.01086718 0.01526897" rpy="-0.70657918 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg36"><origin xyz="-0.12 -0.00989112 0.01449665" rpy="-0.63220242 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg37"><origin xyz="-0.12 -0.00886036 0.01379899" rpy="-0.55782567 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg38"><origin xyz="-0.12 -0.00778061 0.01317985" rpy="-0.48344891 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg39"><origin xyz="-0.12 -0.00665784 0.01264266" rpy="-0.40907215 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg40"><origin xyz="-0.12 -0.00549826 0.01219039" rpy="-0.3346954 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg41"><origin xyz="-0.12 -0.00430828 0.01182553" rpy="-0.26031864 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg42"><origin xyz="-0.12 -0.00309447 0.01155011" rpy="-0.18594189 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg43"><origin xyz="-0.12 -0.00186355 0.01136564" rpy="-0.11156513 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg44"><origin xyz="-0.12 -0.00062233 0.01127315" rpy="-0.03718838 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg45"><origin xyz="-0.12 0.00062233 0.01127315" rpy="0.03718838 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg46"><origin xyz="-0.12 0.00186355 0.01136564" rpy="0.11156513 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg47"><origin xyz="-0.12 0.00309447 0.01155011" rpy="0.18594189 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg48"><origin xyz="-0.12 0.00430828 0.01182553" rpy="0.26031864 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg49"><origin xyz="-0.12 0.00549826 0.01219039" rpy="0.3346954 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg50"><origin xyz="-0.12 0.00665784 0.01264266" rpy="0.40907215 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg51"><origin xyz="-0.12 0.00778061 0.01317985" rpy="0.48344891 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg52"><origin xyz="-0.12 0.00886036 0.01379899" rpy="0.55782567 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg53"><origin xyz="-0.12 0.00989112 0.01449665" rpy="0.63220242 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg54"><origin xyz="-0.12 0.01086718 0.01526897" rpy="0.70657918 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg55"><origin xyz="-0.12 0.01178316 0.01611169" rpy="0.78095593 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg56"><origin xyz="-0.12 0.01263398 0.01702014" rpy="0.85533269 0 0"/><geometry><box size="0.009 0.00124552 0.0015"/></geometry></collision>
+    <collision name="roll_belt_seg57"><origin xyz="-0.12 0.03795948 0.04841176" rpy="0.89252106 0 0"/><geometry><box size="0.009 0.07942292 0.0015"/></geometry></collision>
+    <visual name="roll_belt_4"><origin xyz="-0.12 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_belt.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <visual name="roll_driver_5"><origin xyz="-0.12 0 0.028" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_driver.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="roll_driver_5"><origin xyz="-0.12 0 0.028" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_driver.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="drive_block_6"><origin xyz="-0.132 0 0.028" rpy="0 0 0"/><geometry><mesh filename="../meshes/drive_block.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="drive_block_6"><origin xyz="-0.132 0 0.028" rpy="0 0 0"/><geometry><mesh filename="../meshes/drive_block.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_x_7"><origin xyz="-0.15895 0 0.028" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/motor_envelope_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_x_7"><origin xyz="-0.15895 0 0.028" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/motor_envelope_x.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="ring_foot_8"><origin xyz="-0.1 -0.069 0.039" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/ring_foot.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="ring_foot_8"><origin xyz="-0.1 -0.069 0.039" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/ring_foot.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="ring_foot_9"><origin xyz="-0.1 0.069 0.039" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_foot.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="ring_foot_9"><origin xyz="-0.1 0.069 0.039" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_foot.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="roll">
+    <inertial><origin xyz="0.0388568918 0.019911727 -0.0140739823"/><mass value="1.35732859"/><inertia ixx="0.00748654828" ixy="0.000239373058" ixz="0.000193763983" iyy="0.00442653935" iyz="-0.00038037409" izz="0.00844355668"/></inertial>
+    <collision name="ring_rotor_seg0"><origin xyz="0 0.07218988 0.00473157" rpy="1.63624617 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg1"><origin xyz="0 0.07095469 0.01411376" rpy="1.76714587 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg2"><origin xyz="0 0.06850544 0.02325446" rpy="1.89804556 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg3"><origin xyz="0 0.06488405 0.03199727" rpy="2.02894526 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg4"><origin xyz="0 0.06015248 0.0401926" rpy="2.15984495 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg5"><origin xyz="0 0.05439168 0.04770022" rpy="2.29074464 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg6"><origin xyz="0 0.04770022 0.05439168" rpy="2.42164434 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg7"><origin xyz="0 0.0401926 0.06015248" rpy="2.55254403 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg8"><origin xyz="0 0.03199727 0.06488405" rpy="2.68344372 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg9"><origin xyz="0 0.02325446 0.06850544" rpy="2.81434342 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg10"><origin xyz="0 0.01411376 0.07095469" rpy="2.94524311 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg11"><origin xyz="0 0.00473157 0.07218988" rpy="3.07614281 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg12"><origin xyz="0 -0.00473157 0.07218988" rpy="-3.07614281 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg13"><origin xyz="0 -0.01411376 0.07095469" rpy="-2.94524311 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg14"><origin xyz="0 -0.02325446 0.06850544" rpy="-2.81434342 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg15"><origin xyz="0 -0.03199727 0.06488405" rpy="-2.68344372 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg16"><origin xyz="0 -0.0401926 0.06015248" rpy="-2.55254403 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg17"><origin xyz="0 -0.04770022 0.05439168" rpy="-2.42164434 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg18"><origin xyz="0 -0.05439168 0.04770022" rpy="-2.29074464 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg19"><origin xyz="0 -0.06015248 0.0401926" rpy="-2.15984495 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg20"><origin xyz="0 -0.06488405 0.03199727" rpy="-2.02894526 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg21"><origin xyz="0 -0.06850544 0.02325446" rpy="-1.89804556 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg22"><origin xyz="0 -0.07095469 0.01411376" rpy="-1.76714587 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg23"><origin xyz="0 -0.07218988 0.00473157" rpy="-1.63624617 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg24"><origin xyz="0 -0.07218988 -0.00473157" rpy="-1.50534648 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg25"><origin xyz="0 -0.07095469 -0.01411376" rpy="-1.37444679 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg26"><origin xyz="0 -0.06850544 -0.02325446" rpy="-1.24354709 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg27"><origin xyz="0 -0.06488405 -0.03199727" rpy="-1.1126474 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg28"><origin xyz="0 -0.06015248 -0.0401926" rpy="-0.9817477 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg29"><origin xyz="0 -0.05439168 -0.04770022" rpy="-0.85084801 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg30"><origin xyz="0 -0.04770022 -0.05439168" rpy="-0.71994832 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg31"><origin xyz="0 -0.0401926 -0.06015248" rpy="-0.58904862 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg32"><origin xyz="0 -0.03199727 -0.06488405" rpy="-0.45814893 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg33"><origin xyz="0 -0.02325446 -0.06850544" rpy="-0.32724923 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg34"><origin xyz="0 -0.01411376 -0.07095469" rpy="-0.19634954 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg35"><origin xyz="0 -0.00473157 -0.07218988" rpy="-0.06544985 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg36"><origin xyz="0 0.00473157 -0.07218988" rpy="0.06544985 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg37"><origin xyz="0 0.01411376 -0.07095469" rpy="0.19634954 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg38"><origin xyz="0 0.02325446 -0.06850544" rpy="0.32724923 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg39"><origin xyz="0 0.03199727 -0.06488405" rpy="0.45814893 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg40"><origin xyz="0 0.0401926 -0.06015248" rpy="0.58904862 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg41"><origin xyz="0 0.04770022 -0.05439168" rpy="0.71994832 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg42"><origin xyz="0 0.05439168 -0.04770022" rpy="0.85084801 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg43"><origin xyz="0 0.06015248 -0.0401926" rpy="0.9817477 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg44"><origin xyz="0 0.06488405 -0.03199727" rpy="1.1126474 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg45"><origin xyz="0 0.06850544 -0.02325446" rpy="1.24354709 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg46"><origin xyz="0 0.07095469 -0.01411376" rpy="1.37444679 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <collision name="ring_rotor_seg47"><origin xyz="0 0.07218988 -0.00473157" rpy="1.50534648 0 0"/><geometry><box size="0.038 0.00948345 0.007"/></geometry></collision>
+    <visual name="ring_rotor_0"><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_rotor.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="ring_pulley_seg0"><origin xyz="-0.02 0.07418132 0.0048621" rpy="1.63624617 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg1"><origin xyz="-0.02 0.07291206 0.01450311" rpy="1.76714587 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg2"><origin xyz="-0.02 0.07039525 0.02389597" rpy="1.89804556 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg3"><origin xyz="-0.02 0.06667396 0.03287996" rpy="2.02894526 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg4"><origin xyz="-0.02 0.06181186 0.04130136" rpy="2.15984495 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg5"><origin xyz="-0.02 0.05589214 0.04901609" rpy="2.29074464 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg6"><origin xyz="-0.02 0.04901609 0.05589214" rpy="2.42164434 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg7"><origin xyz="-0.02 0.04130136 0.06181186" rpy="2.55254403 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg8"><origin xyz="-0.02 0.03287996 0.06667396" rpy="2.68344372 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg9"><origin xyz="-0.02 0.02389597 0.07039525" rpy="2.81434342 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg10"><origin xyz="-0.02 0.01450311 0.07291206" rpy="2.94524311 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg11"><origin xyz="-0.02 0.0048621 0.07418132" rpy="3.07614281 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg12"><origin xyz="-0.02 -0.0048621 0.07418132" rpy="-3.07614281 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg13"><origin xyz="-0.02 -0.01450311 0.07291206" rpy="-2.94524311 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg14"><origin xyz="-0.02 -0.02389597 0.07039525" rpy="-2.81434342 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg15"><origin xyz="-0.02 -0.03287996 0.06667396" rpy="-2.68344372 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg16"><origin xyz="-0.02 -0.04130136 0.06181186" rpy="-2.55254403 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg17"><origin xyz="-0.02 -0.04901609 0.05589214" rpy="-2.42164434 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg18"><origin xyz="-0.02 -0.05589214 0.04901609" rpy="-2.29074464 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg19"><origin xyz="-0.02 -0.06181186 0.04130136" rpy="-2.15984495 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg20"><origin xyz="-0.02 -0.06667396 0.03287996" rpy="-2.02894526 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg21"><origin xyz="-0.02 -0.07039525 0.02389597" rpy="-1.89804556 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg22"><origin xyz="-0.02 -0.07291206 0.01450311" rpy="-1.76714587 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg23"><origin xyz="-0.02 -0.07418132 0.0048621" rpy="-1.63624617 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg24"><origin xyz="-0.02 -0.07418132 -0.0048621" rpy="-1.50534648 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg25"><origin xyz="-0.02 -0.07291206 -0.01450311" rpy="-1.37444679 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg26"><origin xyz="-0.02 -0.07039525 -0.02389597" rpy="-1.24354709 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg27"><origin xyz="-0.02 -0.06667396 -0.03287996" rpy="-1.1126474 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg28"><origin xyz="-0.02 -0.06181186 -0.04130136" rpy="-0.9817477 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg29"><origin xyz="-0.02 -0.05589214 -0.04901609" rpy="-0.85084801 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg30"><origin xyz="-0.02 -0.04901609 -0.05589214" rpy="-0.71994832 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg31"><origin xyz="-0.02 -0.04130136 -0.06181186" rpy="-0.58904862 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg32"><origin xyz="-0.02 -0.03287996 -0.06667396" rpy="-0.45814893 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg33"><origin xyz="-0.02 -0.02389597 -0.07039525" rpy="-0.32724923 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg34"><origin xyz="-0.02 -0.01450311 -0.07291206" rpy="-0.19634954 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg35"><origin xyz="-0.02 -0.0048621 -0.07418132" rpy="-0.06544985 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg36"><origin xyz="-0.02 0.0048621 -0.07418132" rpy="0.06544985 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg37"><origin xyz="-0.02 0.01450311 -0.07291206" rpy="0.19634954 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg38"><origin xyz="-0.02 0.02389597 -0.07039525" rpy="0.32724923 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg39"><origin xyz="-0.02 0.03287996 -0.06667396" rpy="0.45814893 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg40"><origin xyz="-0.02 0.04130136 -0.06181186" rpy="0.58904862 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg41"><origin xyz="-0.02 0.04901609 -0.05589214" rpy="0.71994832 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg42"><origin xyz="-0.02 0.05589214 -0.04901609" rpy="0.85084801 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg43"><origin xyz="-0.02 0.06181186 -0.04130136" rpy="0.9817477 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg44"><origin xyz="-0.02 0.06667396 -0.03287996" rpy="1.1126474 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg45"><origin xyz="-0.02 0.07039525 -0.02389597" rpy="1.24354709 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg46"><origin xyz="-0.02 0.07291206 -0.01450311" rpy="1.37444679 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <collision name="ring_pulley_seg47"><origin xyz="-0.02 0.07418132 -0.0048621" rpy="1.50534648 0 0"/><geometry><box size="0.01 0.00974507 0.011"/></geometry></collision>
+    <visual name="ring_pulley_1"><origin xyz="-0.02 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/ring_pulley.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <visual name="side_rail_2"><origin xyz="0.079 -0.073 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/side_rail.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="side_rail_2"><origin xyz="0.079 -0.073 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/side_rail.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="rail_hub_3"><origin xyz="0.142 -0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/rail_hub.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="rail_hub_3"><origin xyz="0.142 -0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/rail_hub.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="bearing_y_4"><origin xyz="0.142 -0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="rest_drop_5"><origin xyz="0.049 -0.062 -0.022" rpy="0 0 0"/><geometry><mesh filename="../meshes/rest_drop.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="rest_drop_5"><origin xyz="0.049 -0.062 -0.022" rpy="0 0 0"/><geometry><mesh filename="../meshes/rest_drop.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="side_rail_6"><origin xyz="0.079 0.073 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/side_rail.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="side_rail_6"><origin xyz="0.079 0.073 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/side_rail.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="rail_hub_7"><origin xyz="0.142 0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/rail_hub.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="rail_hub_7"><origin xyz="0.142 0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/rail_hub.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="bearing_y_8"><origin xyz="0.142 0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="rest_drop_9"><origin xyz="0.049 0.062 -0.022" rpy="0 0 0"/><geometry><mesh filename="../meshes/rest_drop.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="rest_drop_9"><origin xyz="0.049 0.062 -0.022" rpy="0 0 0"/><geometry><mesh filename="../meshes/rest_drop.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="rest_bridge_10"><origin xyz="0.049 0 -0.049" rpy="0 0 0"/><geometry><mesh filename="../meshes/rest_bridge.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="rest_bridge_10"><origin xyz="0.049 0 -0.049" rpy="0 0 0"/><geometry><mesh filename="../meshes/rest_bridge.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_shell_11"><origin xyz="0.049 0 -0.0325" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_shell.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="saddle_shell_11"><origin xyz="0.049 0 -0.0325" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_shell.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_liner_12"><origin xyz="0.049 0 -0.0325" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_liner.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <collision name="saddle_liner_12"><origin xyz="0.049 0 -0.0325" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_liner.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="remote_seat_13"><origin xyz="0.03 0.109 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/remote_seat.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="remote_seat_13"><origin xyz="0.03 0.109 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/remote_seat.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_y_14"><origin xyz="0.03 0.13395 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_y_14"><origin xyz="0.03 0.13395 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_y.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="pitch">
+    <inertial><origin xyz="-0.0000130754424 0.00487867444 -0.0569705163"/><mass value="0.559503909"/><inertia ixx="0.00139642426" ixy="8.07928259e-8" ixz="4.56421567e-7" iyy="0.000727145358" iyz="-0.000142449616" izz="0.000799329302"/></inertial>
+    <visual name="inner_cheek_0"><origin xyz="0 -0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="inner_cheek_0"><origin xyz="0 -0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="pitch_pin_reverse_1"><origin xyz="0 -0.0545 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_pin_reverse.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="inner_cheek_2"><origin xyz="0 0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="inner_cheek_2"><origin xyz="0 0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="pitch_pin_3"><origin xyz="0 0.0545 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_pin.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="pitch_crossbar_4"><origin xyz="0 0 -0.06" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_crossbar.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="pitch_crossbar_4"><origin xyz="0 0 -0.06" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_crossbar.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="bearing_z_5"><origin xyz="0 0 -0.064" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="bearing_z_6"><origin xyz="0 0 -0.056" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="motor_mount_z_7"><origin xyz="0 0 -0.073" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="motor_mount_z_7"><origin xyz="0 0 -0.073" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_z.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_z_8"><origin xyz="0 0 -0.09695" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_z_8"><origin xyz="0 0 -0.09695" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_z.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="pitch_extension_9"><origin xyz="0 0.0735 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_extension.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="crank_10"><origin xyz="0 0.086 -0.011" rpy="0 0 0"/><geometry><mesh filename="../meshes/crank.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="crank_10"><origin xyz="0 0.086 -0.011" rpy="0 0 0"/><geometry><mesh filename="../meshes/crank.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="yaw">
+    <inertial><origin xyz="0.0275544051 -0.00000193171579 0.0232545749"/><mass value="0.31586184"/><inertia ixx="0.000460159169" ixy="-1.68124524e-8" ixz="-0.000189806028" iyy="0.000598323453" iyz="-3.17271428e-8" izz="0.000183273983"/></inertial>
+    <visual name="yaw_spindle_0"><origin xyz="0 0 -0.013" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/yaw_spindle.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="palm_plate_1"><origin xyz="0.022 0 0.0046" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/palm_plate.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="palm_plate_1"><origin xyz="0.022 0 0.0046" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/palm_plate.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="grip_core_2"><origin xyz="0.045 0 0.0546" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/grip_core.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="grip_sleeve_3"><origin xyz="0.045 0 0.0546" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/grip_sleeve.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <collision name="grip_sleeve_3"><origin xyz="0.045 0 0.0546" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/grip_sleeve.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="output_hub_z_4"><origin xyz="0 0 -0.0251" rpy="0 0 3.14159265"/><geometry><mesh filename="../meshes/output_hub_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+  </link>
+  <link name="input">
+    <inertial><origin xyz="-5.52305084e-19 0.0122331518 -0.00247535851"/><mass value="0.0613452942"/><inertia ixx="0.0000137547279" ixy="4.97077731e-22" ixz="-2.33768947e-22" iyy="0.00000592657212" iyz="-0.00000185762362" izz="0.0000111793495"/></inertial>
+    <visual name="remote_shaft_0"><origin xyz="0 0.01 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/remote_shaft.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="crank_1"><origin xyz="0 0 -0.011" rpy="0 0 0"/><geometry><mesh filename="../meshes/crank.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="crank_1"><origin xyz="0 0 -0.011" rpy="0 0 0"/><geometry><mesh filename="../meshes/crank.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="rod">
+    <inertial><origin xyz="0.056 0.0068073709 -4.94254105e-19"/><mass value="0.0473371826"/><inertia ixx="0.00000126255759" ixy="3.38813179e-20" ixz="1.49371313e-21" iyy="0.0000848973322" iyz="1.04078257e-22" izz="0.0000850682922"/></inertial>
+    <visual name="pushrod_0"><origin xyz="0.056 0.008 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pushrod.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="pushrod_0"><origin xyz="0.056 0.008 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pushrod.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="rod_end_1"><origin xyz="0 0.004 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/rod_end.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="rod_end_2"><origin xyz="0.112 0.004 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/rod_end.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+  </link>
+  <joint name="wrist_roll" type="revolute">
+    <parent link="mount"/><child link="roll"/>
+    <origin xyz="-0.1 0 0.13" rpy="0 0 0"/><axis xyz="1 0 0"/>
+    <limit lower="-0.523598776" upper="0.523598776" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <joint name="wrist_pitch" type="revolute">
+    <parent link="roll"/><child link="pitch"/>
+    <origin xyz="0.142 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.20943951" upper="0.20943951" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <joint name="wrist_yaw" type="revolute">
+    <parent link="pitch"/><child link="yaw"/>
+    <origin xyz="0 0 -0.048" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-0.436332313" upper="0.436332313" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <joint name="pitch_input" type="revolute">
+    <parent link="roll"/><child link="input"/>
+    <origin xyz="0.03 0.086 0" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.20943951" upper="0.20943951" effort="0.8" velocity="0.35"/>
+    <mimic joint="wrist_pitch" multiplier="1"/>
+  </joint>
+  <joint name="rod_parallel" type="revolute">
+    <parent link="input"/><child link="rod"/>
+    <origin xyz="0 0 -0.022" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    <limit lower="-0.20943951" upper="0.20943951" effort="0.8" velocity="0.35"/>
+    <mimic joint="wrist_pitch" multiplier="-1"/>
+  </joint>
+  <link name="grip_tcp"/>
+  <joint name="tool_center" type="fixed"><parent link="yaw"/><child link="grip_tcp"/><origin xyz="0.045 0 0.0546"/></joint>
+</robot>

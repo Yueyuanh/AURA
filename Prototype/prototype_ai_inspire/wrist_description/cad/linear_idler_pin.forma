@@ -1,0 +1,2 @@
+units("mm")
+linear_idler_pin = cyl(6,20,segs=96,axis=z,at=(0,0,0)) | add(cyl(10,2,segs=96,axis=z,at=(0,0,-9))) | cut(cyl(2.1,10,segs=32,axis=z,at=(0,0,-9)))

@@ -1,0 +1,6 @@
+Elbow Pitch:8009
+Arm Yaw:8009
+Arm linear:DM-J4310-2EC V1.2 同步带传动
+Wrist Roll:3507
+Wrist Pitch:3507
+Wrist Yaw:3507

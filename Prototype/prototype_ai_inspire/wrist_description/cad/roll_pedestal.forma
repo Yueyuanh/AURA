@@ -1,0 +1,7 @@
+units("mm")
+roll_pedestal = box(30,64,122) | cut(cyl(15,34,segs=32,axis=x,at=(0,0,-16))) | cut(cyl(12,34,segs=32,axis=x,at=(0,0,39))) | cut(cyl(14.04,10,segs=32,axis=x,at=(-12,0,39)))
+ | cut(cyl(14.04,10,segs=32,axis=x,at=(12,0,39))) | cut(cyl(2.1,17,segs=32,axis=z,at=(-8,-22,-58)))
+ | cut(cyl(2.1,17,segs=32,axis=z,at=(-8,22,-58)))
+ | cut(cyl(2.1,17,segs=32,axis=z,at=(8,-22,-58)))
+ | cut(cyl(2.1,17,segs=32,axis=z,at=(8,22,-58))) | cut(cyl(1.65,12,segs=32,axis=x,at=(12,-27,39)))
+ | cut(cyl(1.65,12,segs=32,axis=x,at=(12,27,39)))

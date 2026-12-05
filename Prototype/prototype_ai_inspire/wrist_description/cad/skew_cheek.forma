@@ -1,0 +1,3 @@
+units("mm")
+skew_cheek = box(42,8,42) | cut(cyl(14.03,12,segs=32,axis=y,at=(0,0,0))) | cut(cyl(2.1,16,segs=32,axis=y,at=(-16,0,-16)))
+ | cut(cyl(2.1,16,segs=32,axis=y,at=(16,0,16)))

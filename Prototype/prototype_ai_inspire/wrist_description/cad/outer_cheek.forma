@@ -1,0 +1,4 @@
+units("mm")
+outer_cheek = box(84,8,36) | cut(cyl(14,12,segs=32,axis=y,at=(-8,0,0))) | cut(cyl(2.75,12,segs=32,axis=y,at=(34,0,-9)))
+ | cut(cyl(2.75,12,segs=32,axis=y,at=(34,0,9))) | cut(cyl(1.65,12,segs=32,axis=y,at=(-35,0,0)))
+ | cut(cyl(1.65,12,segs=32,axis=y,at=(19,0,0)))

@@ -1,0 +1,6 @@
+units("mm")
+cantilever_bridge = box(8,73,38) | cut(cyl(2.1,14,segs=32,axis=x,at=(0,-30.5,-9)))
+ | cut(cyl(2.1,14,segs=32,axis=x,at=(0,-30.5,9)))
+ | cut(cyl(2.1,14,segs=32,axis=x,at=(0,-12.5,-9)))
+ | cut(cyl(2.1,14,segs=32,axis=x,at=(0,-12.5,9))) | cut(cyl(2.1,14,segs=32,axis=y,at=(0,33,-9)))
+ | cut(cyl(2.1,14,segs=32,axis=y,at=(0,33,9)))

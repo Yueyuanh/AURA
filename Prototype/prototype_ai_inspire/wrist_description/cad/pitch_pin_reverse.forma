@@ -1,0 +1,2 @@
+units("mm")
+pitch_pin_reverse = cyl(6,24,segs=32,axis=y,at=(0,0,0)) | add(cyl(9,3,segs=32,axis=y,at=(0,11.02,0)))

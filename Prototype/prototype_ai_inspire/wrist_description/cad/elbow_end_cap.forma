@@ -1,0 +1,4 @@
+units("mm")
+elbow_end_cap = cyl(23,7,segs=32,axis=y,at=(0,0,0)) | cut(cyl(2.2,12,segs=32,axis=y,at=(15,0,0)))
+ | cut(cyl(2.2,12,segs=32,axis=y,at=(-7.4999999999999964,0,12.99038105676658)))
+ | cut(cyl(2.2,12,segs=32,axis=y,at=(-7.500000000000007,0,-12.990381056766577)))

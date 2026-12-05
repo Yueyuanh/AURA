@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<robot name="aura_wrist_A">
+  <material name="alloy"><color rgba="0.662745098 0.741176471 0.776470588 1"/></material>
+  <material name="dark"><color rgba="0.270588235 0.356862745 0.4 1"/></material>
+  <material name="shaft"><color rgba="0.568627451 0.635294118 0.68627451 1"/></material>
+  <material name="rubber"><color rgba="0.325490196 0.419607843 0.439215686 1"/></material>
+  <material name="motor"><color rgba="0.274509804 0.549019608 0.57254902 1"/></material>
+  <material name="bearing"><color rgba="0.450980392 0.509803922 0.560784314 1"/></material>
+  <material name="polymer"><color rgba="0.71372549 0.792156863 0.811764706 1"/></material>
+  <link name="mount">
+    <inertial><origin xyz="-0.031772954 5.75869164e-12 0.0557058214"/><mass value="2.17228599"/><inertia ixx="0.00738572618" ixy="-1.29260292e-12" ixz="-0.00417585484" iyy="0.0313113475" iyz="-7.59616188e-13" izz="0.0274982272"/></inertial>
+    <visual name="adapter_0"><origin xyz="-0.049 0 -0.004" rpy="0 0 0"/><geometry><mesh filename="../meshes/adapter.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="adapter_0"><origin xyz="-0.049 0 -0.004" rpy="0 0 0"/><geometry><mesh filename="../meshes/adapter.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="roll_pedestal_1"><origin xyz="0.065 0 0.091" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_pedestal.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="roll_pedestal_1"><origin xyz="0.065 0 0.091" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_pedestal.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_post_2"><origin xyz="-0.154 0 0.054" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_post.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="saddle_post_2"><origin xyz="-0.154 0 0.054" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_post.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_shell_3"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_shell.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="saddle_shell_3"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_shell.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_liner_4"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_liner.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <collision name="saddle_liner_4"><origin xyz="-0.154 0 0.0895" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_liner.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="roll_riser_5"><origin xyz="0.065 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_riser.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="roll_riser_5"><origin xyz="0.065 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_riser.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="saddle_riser_6"><origin xyz="-0.154 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_riser.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="saddle_riser_6"><origin xyz="-0.154 0 0.015" rpy="0 0 0"/><geometry><mesh filename="../meshes/saddle_riser.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="bearing_x_7"><origin xyz="0.054 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="bearing_x_8"><origin xyz="0.076 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="motor_mount_x_9"><origin xyz="0.085 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="motor_mount_x_9"><origin xyz="0.085 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_x.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_x_10"><origin xyz="0.10895 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_x_10"><origin xyz="0.10895 0 0.13" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_x.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="roll">
+    <inertial><origin xyz="-0.0431351141 0.0341350446 -5.52028248e-19"/><mass value="0.550082921"/><inertia ixx="0.00177482669" ixy="0.00041052931" ixz="1.80086094e-20" iyy="0.000646684623" iyz="-2.01593109e-20" izz="0.00228934793"/></inertial>
+    <visual name="outer_bridge_0"><origin xyz="-0.023 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/outer_bridge.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="outer_bridge_0"><origin xyz="-0.023 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/outer_bridge.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="outer_cheek_1"><origin xyz="-0.057 -0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/outer_cheek.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="outer_cheek_1"><origin xyz="-0.057 -0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/outer_cheek.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="bearing_y_2"><origin xyz="-0.065 -0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="outer_cheek_3"><origin xyz="-0.057 0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/outer_cheek.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="outer_cheek_3"><origin xyz="-0.057 0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/outer_cheek.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="bearing_y_4"><origin xyz="-0.065 0.062 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="roll_spindle_5"><origin xyz="0.002 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/roll_spindle.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="output_hub_x_6"><origin xyz="0.0201 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/output_hub_x.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="motor_mount_y_7"><origin xyz="-0.065 0.071 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="motor_mount_y_7"><origin xyz="-0.065 0.071 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_y.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_y_8"><origin xyz="-0.065 0.09495 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_y_8"><origin xyz="-0.065 0.09495 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_y.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="pitch">
+    <inertial><origin xyz="-0.00000951501734 0.00665821248 -0.0548437748"/><mass value="0.578431647"/><inertia ixx="0.00152066206" ixy="-4.89926934e-8" ixz="3.41487339e-7" iyy="0.000805147414" iyz="-0.000211220971" izz="0.00085040899"/></inertial>
+    <visual name="inner_cheek_0"><origin xyz="0 -0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="inner_cheek_0"><origin xyz="0 -0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="pitch_pin_reverse_1"><origin xyz="0 -0.0545 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_pin_reverse.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="inner_cheek_2"><origin xyz="0 0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="inner_cheek_2"><origin xyz="0 0.049 -0.021" rpy="0 0 0"/><geometry><mesh filename="../meshes/inner_cheek.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="pitch_pin_3"><origin xyz="0 0.0545 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_pin.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="pitch_crossbar_4"><origin xyz="0 0 -0.06" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_crossbar.obj" scale="0.001 0.001 0.001"/></geometry><material name="dark"/></visual>
+    <collision name="pitch_crossbar_4"><origin xyz="0 0 -0.06" rpy="0 0 0"/><geometry><mesh filename="../meshes/pitch_crossbar.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="bearing_z_5"><origin xyz="0 0 -0.064" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="bearing_z_6"><origin xyz="0 0 -0.056" rpy="0 0 0"/><geometry><mesh filename="../meshes/bearing_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="bearing"/></visual>
+    <visual name="output_hub_y_7"><origin xyz="0 0.0711 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/output_hub_y.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="motor_mount_z_8"><origin xyz="0 0 -0.073" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="motor_mount_z_8"><origin xyz="0 0 -0.073" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_mount_z.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="motor_envelope_z_9"><origin xyz="0 0 -0.09695" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="motor"/></visual>
+    <collision name="motor_envelope_z_9"><origin xyz="0 0 -0.09695" rpy="0 0 0"/><geometry><mesh filename="../meshes/motor_envelope_z.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+  </link>
+  <link name="yaw">
+    <inertial><origin xyz="-0.0275544051 0.00000193171579 0.0232545749"/><mass value="0.31586184"/><inertia ixx="0.000460159169" ixy="-1.68124524e-8" ixz="0.000189806028" iyy="0.000598323453" iyz="3.17271428e-8" izz="0.000183273983"/></inertial>
+    <visual name="yaw_spindle_0"><origin xyz="0 0 -0.013" rpy="0 0 0"/><geometry><mesh filename="../meshes/yaw_spindle.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="palm_plate_1"><origin xyz="-0.022 0 0.0046" rpy="0 0 0"/><geometry><mesh filename="../meshes/palm_plate.obj" scale="0.001 0.001 0.001"/></geometry><material name="alloy"/></visual>
+    <collision name="palm_plate_1"><origin xyz="-0.022 0 0.0046" rpy="0 0 0"/><geometry><mesh filename="../meshes/palm_plate.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="grip_core_2"><origin xyz="-0.045 0 0.0546" rpy="0 0 0"/><geometry><mesh filename="../meshes/grip_core.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+    <visual name="grip_sleeve_3"><origin xyz="-0.045 0 0.0546" rpy="0 0 0"/><geometry><mesh filename="../meshes/grip_sleeve.obj" scale="0.001 0.001 0.001"/></geometry><material name="rubber"/></visual>
+    <collision name="grip_sleeve_3"><origin xyz="-0.045 0 0.0546" rpy="0 0 0"/><geometry><mesh filename="../meshes/grip_sleeve.obj" scale="0.001 0.001 0.001"/></geometry></collision>
+    <visual name="output_hub_z_4"><origin xyz="0 0 -0.0251" rpy="0 0 0"/><geometry><mesh filename="../meshes/output_hub_z.obj" scale="0.001 0.001 0.001"/></geometry><material name="shaft"/></visual>
+  </link>
+  <joint name="wrist_roll" type="revolute">
+    <parent link="mount"/><child link="roll"/>
+    <origin xyz="0.065 0 0.13" rpy="0 0 0"/><axis xyz="-1 0 0"/>
+    <limit lower="-0.523598776" upper="0.523598776" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <joint name="wrist_pitch" type="revolute">
+    <parent link="roll"/><child link="pitch"/>
+    <origin xyz="-0.065 0 0" rpy="0 0 0"/><axis xyz="0 -1 0"/>
+    <limit lower="-0.20943951" upper="0.20943951" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <joint name="wrist_yaw" type="revolute">
+    <parent link="pitch"/><child link="yaw"/>
+    <origin xyz="0 0 -0.048" rpy="0 0 0"/><axis xyz="0 0 1"/>
+    <limit lower="-0.436332313" upper="0.436332313" effort="0.8" velocity="0.35"/>
+
+  </joint>
+  <link name="grip_tcp"/>
+  <joint name="tool_center" type="fixed"><parent link="yaw"/><child link="grip_tcp"/><origin xyz="-0.045 0 0.0546"/></joint>
+</robot>

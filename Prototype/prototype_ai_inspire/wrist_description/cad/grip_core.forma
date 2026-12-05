@@ -1,0 +1,2 @@
+units("mm")
+grip_core = cyl(7,92,segs=32,axis=z,at=(0,0,0)) | cut(box(6,19,96,at=(9,0,0))) | cut(cyl(2.5,18,segs=32,axis=z,at=(0,0,-41)))

@@ -1,0 +1,5 @@
+units("mm")
+yaw_bearing_carrier = cyl(83.6,3.7,segs=96,axis=z,at=(0,0,0)) | cut(cyl(66.2,7.7,segs=96,axis=z,at=(0,0,0))) | cut(cyl(2.75,8,segs=32,axis=z,at=(-24,-69,0)))
+ | cut(cyl(2.75,8,segs=32,axis=z,at=(-24,69,0)))
+ | cut(cyl(2.75,8,segs=32,axis=z,at=(-40,-69,0)))
+ | cut(cyl(2.75,8,segs=32,axis=z,at=(-40,69,0)))

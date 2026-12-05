@@ -1,0 +1,2 @@
+units("mm")
+cantilever_pin = cyl(5.98,38,segs=32,axis=y,at=(0,0,0)) | add(cyl(9,3,segs=32,axis=y,at=(0,-19.04,0))) | cut(box(8,20,16,at=(8.95,18,0)))

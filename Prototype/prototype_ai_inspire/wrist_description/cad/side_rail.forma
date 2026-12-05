@@ -1,0 +1,3 @@
+units("mm")
+side_rail = box(118,10,22) | cut(cyl(3,14,segs=32,axis=y,at=(-50,0,0)))
+ | cut(cyl(3,14,segs=32,axis=y,at=(50,0,0))) | cut(cyl(9.2,14,segs=32,axis=y,at=(63,0,0))) | cut(cyl(6.2,14,segs=32,axis=y,at=(-49,0,0)))

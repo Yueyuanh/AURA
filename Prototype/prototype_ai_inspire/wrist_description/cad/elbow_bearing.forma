@@ -1,0 +1,2 @@
+units("mm")
+elbow_bearing = cyl(21,12,segs=32,axis=y,at=(0,0,0)) | cut(cyl(10,16,segs=32,axis=y,at=(0,0,0)))

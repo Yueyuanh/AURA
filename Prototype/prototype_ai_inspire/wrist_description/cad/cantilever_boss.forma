@@ -1,0 +1,4 @@
+units("mm")
+cantilever_boss = box(84,16,40) | cut(cyl(14,20,segs=32,axis=y,at=(-8,0,0))) | cut(cyl(2.75,20,segs=32,axis=y,at=(34,0,-9)))
+ | cut(cyl(2.75,20,segs=32,axis=y,at=(34,0,9))) | cut(cyl(1.65,20,segs=32,axis=y,at=(-35,0,0)))
+ | cut(cyl(1.65,20,segs=32,axis=y,at=(19,0,0)))

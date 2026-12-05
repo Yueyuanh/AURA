@@ -1,0 +1,6 @@
+units("mm")
+pitch_crossbar = box(36,106,16) | cut(cyl(14,20,segs=32,axis=z,at=(0,0,0))) | cut(cyl(2.75,20,segs=32,axis=z,at=(-9,-49,0)))
+ | cut(cyl(2.75,20,segs=32,axis=z,at=(-9,49,0)))
+ | cut(cyl(2.75,20,segs=32,axis=z,at=(9,-49,0)))
+ | cut(cyl(2.75,20,segs=32,axis=z,at=(9,49,0))) | cut(cyl(1.65,12,segs=32,axis=z,at=(0,-27,-5)))
+ | cut(cyl(1.65,12,segs=32,axis=z,at=(0,27,-5)))

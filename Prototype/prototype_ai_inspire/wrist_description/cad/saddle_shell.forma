@@ -1,0 +1,3 @@
+units("mm")
+saddle_shell = box(94,78,23) | cut(cyl(46,98,segs=32,axis=x,at=(0,0,40))) | cut(cyl(2.75,30,segs=32,axis=z,at=(-18,0,0)))
+ | cut(cyl(2.75,30,segs=32,axis=z,at=(18,0,0)))

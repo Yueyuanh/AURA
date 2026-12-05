@@ -1,0 +1,2 @@
+units("mm")
+saddle_liner = box(92,75,25) | intersect(cyl(46,96,segs=32,axis=x,at=(0,0,40))) | cut(cyl(40,96,segs=32,axis=x,at=(0,0,40)))
