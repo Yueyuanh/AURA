@@ -172,7 +172,7 @@ function start(T) {
   // The two journals stop outside the elbow cushion. The rail hangs below the anatomical axis.
   const axle=group(pitch);
   const satin=material(0x9bacb7,.56,.31),anodized=material(0x354654,.48,.34);
-  const elbowMaterials={alloy:satin,dark:anodized,bearing:dark,shaft:alloy,amber,motor:teal,rubber};
+  const elbowMaterials={alloy:satin,dark:anodized,bearing:dark,shaft:alloy,amber,motor:teal,rubber,polymer:material(0x596b77,.05,.60)};
   const elbowGeometries=new Map();
   function cadNormals(geometry){
     // Smooth machined curves and keep the transitions into planar mating faces crisp.

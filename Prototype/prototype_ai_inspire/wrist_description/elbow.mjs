@@ -73,6 +73,10 @@ export function buildElbow({add,box,cyl,holes}){
   add('yaw_bearing_inner',annulus(67.8,83.6,20)+holes(2.1,12,'z',carrierBolts.map(([x,y])=>[x,y,8])));
   add('yaw_bearing_cage',annulus(83.73,87,16));
   add('yaw_bearing_carrier',annulus(66.2,83.6,3.7)+holes(2.75,8,'z',carrierBolts));
+  const splitCover=(profile,radius)=>'revolve('+profile+',segs=96)'
+    +' | cut(box('+((radius+1)*2)+','+(radius+2)+',30,at=(0,-'+((radius+3)/2)+',0)))';
+  add('yaw_fixed_trim',splitCover('[(98.3,-14),(99.5,-14),(100.5,-12),(100.5,12),(99.4,14),(98.3,14)]',101));
+  add('yaw_carrier_trim',splitCover('[(83.65,-3),(84.1,-3),(85.2,-1.8),(86.2,2),(85.7,4),(83.65,4)]',87));
   add('elbow_base_bridge',bridgeStock+holes(2.75,20,'z',[
     ...[-107,107].flatMap(y=>footBoltX.map(x=>[x+43,y,0])),
     ...ties.map(([x,y,z])=>[x+43,y,z]),
@@ -87,6 +91,10 @@ export function buildElbow({add,box,cyl,holes}){
   part('yaw_bearing_cage','回转轴承滚动体包络','base',[0,0,63],'bearing');
   part('yaw_bearing_inner','回转轴承随动内圈','yaw',[0,0,-219],'bearing');
   part('yaw_bearing_carrier','横桥回转承载环','yaw',[0,0,-207.15],'alloy');
+  for(const flipped of [false,true]){
+    part('yaw_fixed_trim','固定外圈分体饰罩 '+(flipped?2:1),'base',[0,0,57.5],'polymer',flipped);
+    part('yaw_carrier_trim','横桥分体过渡罩 '+(flipped?2:1),'yaw',[0,0,-205.45],'polymer',flipped);
+  }
   part('elbow_rotary_flange','臂回转输出法兰','yaw',[0,0,-210.3],'dark');
   part('elbow_base_bridge','立柱横桥','yaw',[-43,0,-198.3],'dark');
   for(const side of [-1,1]){
