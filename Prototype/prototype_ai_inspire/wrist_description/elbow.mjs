@@ -74,9 +74,16 @@ export function buildElbow({add,box,cyl,holes}){
   add('yaw_bearing_cage',annulus(83.73,87,16));
   add('yaw_bearing_carrier',annulus(66.2,83.6,3.7)+holes(2.75,8,'z',carrierBolts));
   const splitCover=(profile,radius)=>'revolve('+profile+',segs=96)'
-    +' | cut(box('+((radius+1)*2)+','+(radius+2)+',30,at=(0,-'+((radius+3)/2)+',0)))';
-  add('yaw_fixed_trim',splitCover('[(98.3,-14),(99.5,-14),(100.5,-12),(100.5,12),(99.4,14),(98.3,14)]',101));
-  add('yaw_carrier_trim',splitCover('[(83.65,-3),(84.1,-3),(85.2,-1.8),(86.2,2),(85.7,4),(83.65,4)]',87));
+    +' | cut(box('+((radius+1)*2)+','+(radius+2)+',32,at=(0,-'+((radius+2)/2+.64)+',0)))';
+  // The fixed and rotating profiles share the same outside diameter at the 1 mm seam.
+  const fixedProfile=[[98.3,-14],[99.4,-14],...curve([99.4,-14],[100.1,-14],[100.5,-13],[100.5,-12]),
+    [100.5,12.1],[98.3,12.1]];
+  const movingProfile=[[98.28,-5.95],[100.5,-5.95],[100.5,-4.05],
+    [100.15,-3.02],[99.2,-2.13],[97.5,-1.42],[94.8,-.85],[91,-.4],[87,-.08],[84,.1],
+    [83.65,.1],[83.65,-1.2],[89,-1.52],[93,-2.08],[96,-2.72],[98.28,-3.45]];
+  const profileText=points=>'['+points.map(p=>'('+p.join(',')+')').join(',')+']';
+  add('yaw_fixed_trim',splitCover(profileText(fixedProfile),101));
+  add('yaw_carrier_trim',splitCover(profileText(movingProfile),101));
   add('elbow_base_bridge',bridgeStock+holes(2.75,20,'z',[
     ...[-107,107].flatMap(y=>footBoltX.map(x=>[x+43,y,0])),
     ...ties.map(([x,y,z])=>[x+43,y,z]),
