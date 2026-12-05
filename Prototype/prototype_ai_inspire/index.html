@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RBM 上肢康复设备 · 运动原型</title>
+<link rel="stylesheet" href="prototype.css">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="prototype.js"></script>
+</head>
+<body>
+<main>
+<div class="workspace">
+<section class="stage" aria-label="三维运动预览">
+<div class="views" aria-label="相机视角"><button data-view="iso" aria-pressed="true">等轴</button><button data-view="top" aria-pressed="false">俯视</button><button data-view="side" aria-pressed="false">侧视</button></div>
+<div id="viewport"><svg id="part-labels" aria-hidden="true"></svg><p id="error" role="alert" hidden></p></div>
+<div class="stage-bottom"><span id="guide">拖动背景旋转视角，滚轮缩放。</span><label class="approach-toggle"><input type="checkbox" id="approach"> 显示中立位入手路径</label><label class="approach-toggle"><input type="checkbox" id="show-labels"> 显示部件名称</label><span id="endpoint" title="坐标原点为底座回转轴在桌面上的投影"></span></div>
+</section>
+<aside aria-label="关节控制">
+<div class="mode-controls"><nav id="modes" aria-label="运动模式">
+<button data-mode="elbow" aria-pressed="true">肘部运动</button>
+<button data-mode="planar" aria-pressed="false">平面运动</button>
+<button data-mode="compound" aria-pressed="false">复合运动</button>
+</nav>
+<button id="reset" type="button">恢复初始姿态</button></div>
+<div class="panel-heading"><h2>关节控制</h2><span id="active-count"></span></div>
+<section class="display-settings" aria-label="患者屏幕">
+<label class="display-toggle"><input type="checkbox" id="show-display" aria-controls="display-controls"> 显示患者屏幕</label>
+<div id="display-controls" hidden>
+<p>沿滑轨向前为 X，向上为 Y，横向为 Z。位置以屏幕中心计，角度以面向肘侧的竖直屏幕为零位。</p>
+<div id="display-sliders"></div>
+<button id="copy-display" type="button">复制屏幕位姿</button>
+<p id="display-status" role="status"></p>
+</div>
+</section>
+<div id="controls"></div>
+<label class="reverse"><input type="checkbox" id="backdrive" disabled><span><strong>反驱演示</strong><small id="reverse-help">切换至复合运动后可用</small></span></label>
+
+</aside>
+</div>
+</main>
+</body>
+</html>
