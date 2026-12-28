@@ -1,0 +1,16 @@
+# Local environments and runtime state
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Local copies of reference documents and offline distribution
+/Prototype/GameDemo/*.pdf
+/Prototype/GameDemo/视频评估/*.zip
+/Prototype/GameDemo/视频评估/.stop-aura-lan
+# Legacy page requires external model files. Use the standalone Demo instead.
+/Prototype/GameDemo/视频评估/AURA_FMA_UE_33.html
