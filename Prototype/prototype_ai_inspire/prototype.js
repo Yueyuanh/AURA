@@ -605,8 +605,364 @@ function start(T) {
     button.addEventListener("click",() => selectMode(button.dataset.mode)));
   document.querySelectorAll("[data-view]").forEach(button =>
     button.addEventListener("click",() => cameraView(button.dataset.view)));
-  byId("reset").addEventListener("click",() => selectMode(currentMode));
+  byId("reset").addEventListener("click",() => { selectMode(currentMode); if (imu.active && imu.enable.checked) imuTare(false); });
   backdrive.addEventListener("change",updateBackdrive);
+
+  // IMU attitude-to-wrist mapping (HI13M0N / HiPNUC serial via local SSE bridge, Web Serial, or Demo).
+  const imu = {
+    source: "",
+    active: false,
+    es: null,
+    port: null,
+    reader: null,
+    stopping: false,
+    timer: null,
+    parser: window.ImuWrist ? new window.ImuWrist.Parser() : null,
+    refMat: null,
+    filtQuat: null,
+    lastFilterAt: 0,
+    latest: null,
+    dirty: false,
+    count: 0,
+    prevCount: 0,
+    rate: 0,
+    tick: performance.now(),
+    lastFrameAt: 0,
+    lastUiAt: 0,
+    lastResult: null,
+    panel: byId("imu-panel"),
+    targetSel: byId("imu-target"),
+    enable: byId("imu-enable"),
+    portSel: byId("imu-port"),
+    baudSel: byId("imu-baud"),
+    bridgeRow: byId("imu-bridge-row"),
+    bridgeBtn: byId("imu-bridge"),
+    serialBtn: byId("imu-serial"),
+    demoBtn: byId("imu-demo"),
+    refreshBtn: byId("imu-refresh"),
+    tareBtn: byId("imu-tare"),
+    scaleSel: byId("imu-scale"),
+    filterSel: byId("imu-filter"),
+    invRoll: byId("imu-inv-roll"),
+    invRollLabel: byId("imu-inv-roll-label"),
+    invPitch: byId("imu-inv-pitch"),
+    invYaw: byId("imu-inv-yaw"),
+    state: byId("imu-state"),
+    readout: byId("imu-readout"),
+    rEl: byId("imu-r"),
+    pEl: byId("imu-p"),
+    yEl: byId("imu-y"),
+    outLabel: byId("imu-out-label"),
+    o0K: byId("imu-o0-k"),
+    o1K: byId("imu-o1-k"),
+    o2Wrap: byId("imu-o2-wrap"),
+    o0El: byId("imu-o0"),
+    o1El: byId("imu-o1"),
+    o2El: byId("imu-o2"),
+    metaEl: byId("imu-meta"),
+    limEl: byId("imu-lim"),
+    notice: byId("imu-notice"),
+  };
+  function imuNotice(text){
+    imu.notice.textContent=text||"";
+    imu.notice.hidden=!text;
+  }
+  function imuSetControls(busy=false){
+    imu.bridgeBtn.disabled=busy || imu.source==="serial" || imu.source==="demo" || !window.ImuWrist;
+    imu.serialBtn.disabled=busy || imu.source==="bridge" || imu.source==="demo" || !navigator.serial || !window.ImuWrist;
+    imu.demoBtn.disabled=busy || imu.source==="bridge" || imu.source==="serial" || !window.ImuWrist;
+    imu.portSel.disabled=busy || !!imu.source;
+    imu.baudSel.disabled=busy || !!imu.source;
+    imu.refreshBtn.disabled=busy || !!imu.source;
+    imu.bridgeBtn.textContent=imu.source==="bridge"?"断开本机串口":"连接本机串口";
+    imu.serialBtn.textContent=imu.source==="serial"?"断开浏览器串口":"浏览器串口";
+    imu.demoBtn.textContent=imu.source==="demo"?"停止演示":"模拟演示";
+    imu.state.textContent=imu.source==="demo"?"模拟数据":imu.source?"已连接":"未连接";
+    imu.state.className=imu.source==="demo"?"sim":imu.source?"real":"";
+  }
+  function imuResetStats(){
+    imu.parser=window.ImuWrist?new window.ImuWrist.Parser():null;
+    imu.refMat=null;
+    imu.filtQuat=null;
+    imu.lastFilterAt=0;
+    imu.latest=null;
+    imu.lastResult=null;
+    imu.dirty=false;
+    imu.count=imu.prevCount=imu.rate=0;
+    imu.tick=imu.lastFrameAt=performance.now();
+    imuNotice("");
+  }
+  function imuTare(zeroRobot=true){
+    if(zeroRobot){
+      values[0]=0;
+      values[1]=0;
+      values[3]=0;
+      values[4]=0;
+      values[5]=0;
+    }
+    if(imu.latest && window.ImuWrist){
+      imu.filtQuat=[...imu.latest.quat];
+      imu.refMat=window.ImuWrist.quatToMat(imu.filtQuat);
+      imu.lastFilterAt=performance.now();
+      imu.dirty=true;
+    }else{
+      imu.refMat=null;
+      imu.filtQuat=null;
+    }
+    updatePose();
+  }
+  function imuOnFrame(frame){
+    if(imu.stopping)return;
+    const now=performance.now();
+    imu.latest=frame;
+    imu.count++;
+    imu.lastFrameAt=now;
+    const tau=Number(imu.filterSel.value)||0;
+    if(!imu.filtQuat || tau<=0 || !window.ImuWrist?.slerpQuat){
+      imu.filtQuat=[...frame.quat];
+    }else{
+      const dt=clamp((now-imu.lastFilterAt)/1000,0.001,0.1);
+      const alpha=1-Math.exp(-dt/tau);
+      imu.filtQuat=window.ImuWrist.slerpQuat(imu.filtQuat,frame.quat,alpha);
+    }
+    imu.lastFilterAt=now;
+    if(!imu.refMat && window.ImuWrist){
+      imu.refMat=window.ImuWrist.quatToMat(imu.filtQuat);
+    }
+    imu.dirty=true;
+  }
+  function imuOpts(){
+    return {
+      scale:Number(imu.scaleSel.value)||1,
+      invert:[imu.invRoll.checked,imu.invPitch.checked,imu.invYaw.checked]
+    };
+  }
+  function imuSyncTargetUi(){
+    const isBase=imu.targetSel.value==="base";
+    imu.invRoll.disabled=isBase;
+    imu.invRollLabel.classList.toggle("dim",isBase);
+    imu.outLabel.textContent=isBase?"底座目标":"末端目标";
+    imu.o0K.textContent=isBase?"P":"R";
+    imu.o1K.textContent=isBase?"Y":"P";
+    imu.o2Wrap.style.visibility=isBase?"hidden":"";
+  }
+  function imuApply(forcePose){
+    if(!imu.latest || !imu.refMat || !window.ImuWrist)return;
+    const R_curr=window.ImuWrist.quatToMat(imu.filtQuat || imu.latest.quat);
+    const R_target=window.ImuWrist.relativeCadRotation(imu.refMat,R_curr);
+    const opts=imuOpts();
+    const isBase=imu.targetSel.value==="base";
+    let res;
+    if(isBase){
+      const [rx,ry,rz]=window.ImuWrist.matToEulerXyz(R_target);
+      const R2D=180/Math.PI;
+      const relDeg=[rx*R2D,-ry*R2D,rz*R2D];
+      const rawPitch=relDeg[1]*opts.scale*(opts.invert[1]?-1:1);
+      const rawYaw=relDeg[2]*opts.scale*(opts.invert[2]?-1:1);
+      const pClamped=clamp(rawPitch,joints[0].min,joints[0].max);
+      const yClamped=clamp(rawYaw,joints[1].min,joints[1].max);
+      res={
+        mode:"base",
+        relDeg,
+        anglesDeg:[pClamped,yClamped],
+        clamped:[Math.abs(rawPitch-pClamped)>1e-3,Math.abs(rawYaw-yClamped)>1e-3]
+      };
+      imu.lastResult=res;
+      imu.dirty=false;
+      if((forcePose || imu.enable.checked) && inspection==="motion"){
+        values[0]=pClamped;
+        values[1]=yClamped;
+        updatePose();
+      }
+      return;
+    }
+    res=window.ImuWrist.solveWristAngles(selected,R_target,AuraUWrist.models,values.slice(3),opts);
+    res.mode="wrist";
+    imu.lastResult=res;
+    imu.dirty=false;
+    if((forcePose || imu.enable.checked) && inspection==="motion"){
+      values[3]=res.anglesDeg[0];
+      values[4]=res.anglesDeg[1];
+      values[5]=res.anglesDeg[2];
+      updatePose();
+    }
+  }
+  function imuRenderReadout(now){
+    if(now-imu.tick>=1000){
+      imu.rate=Math.round((imu.count-imu.prevCount)*1000/(now-imu.tick));
+      imu.prevCount=imu.count;
+      imu.tick=now;
+    }
+    if(imu.source && imu.source!=="demo" && !imu.stopping && imu.count>0 && now-imu.lastFrameAt>2000){
+      imuNotice("超过 2 秒未收到有效帧，请检查端口、波特率或模块输出。");
+    }
+    if(!imu.panel.open)return;
+    const errs=imu.parser?imu.parser.errors:0;
+    if(!imu.latest || !imu.lastResult){
+      imu.rEl.textContent=imu.pEl.textContent=imu.yEl.textContent="—";
+      imu.o0El.textContent=imu.o1El.textContent=imu.o2El.textContent="—";
+      imu.o0El.classList.remove("imu-limit");
+      imu.o1El.classList.remove("imu-limit");
+      imu.o2El.classList.remove("imu-limit");
+      imu.limEl.classList.remove("show");
+      imu.metaEl.textContent=imu.source?`等待有效数据… · ${imu.rate} Hz · 异常 ${errs}`:"等待数据…";
+      return;
+    }
+    const fmt=v=>{const s=Math.abs(v)<0.05?0:v;return (s>=0?"+":"")+s.toFixed(1)+"°";};
+    const [rr,rp,ry]=imu.lastResult.relDeg;
+    imu.rEl.textContent=fmt(rr);
+    imu.pEl.textContent=fmt(rp);
+    imu.yEl.textContent=fmt(ry);
+    const cl=imu.lastResult.clamped;
+    const isBase=imu.lastResult.mode==="base";
+    imu.o0El.textContent=fmt(imu.lastResult.anglesDeg[0]);
+    imu.o1El.textContent=fmt(imu.lastResult.anglesDeg[1]);
+    imu.o0El.classList.toggle("imu-limit",!!cl[0]);
+    imu.o1El.classList.toggle("imu-limit",!!cl[1]);
+    if(isBase){
+      imu.o2El.textContent="—";
+      imu.o2El.classList.remove("imu-limit");
+    }else{
+      imu.o2El.textContent=fmt(imu.lastResult.anglesDeg[2]);
+      imu.o2El.classList.toggle("imu-limit",!!cl[2]);
+    }
+    imu.limEl.classList.toggle("show",cl.some(Boolean));
+    imu.metaEl.textContent=`${imu.latest.type} · ${imu.rate} Hz · ${imu.count} 帧 · 异常 ${errs}`;
+  }
+  async function imuRefreshPorts(){
+    try{
+      const r=await fetch("/api/imu/ports",{cache:"no-store"});
+      if(!r.ok)throw new Error("HTTP "+r.status);
+      const data=await r.json();
+      const ports=Array.isArray(data.ports)?data.ports:[];
+      const prev=imu.portSel.value;
+      imu.portSel.replaceChildren(...ports.map(p=>new Option(p,p)));
+      if(ports.includes(prev))imu.portSel.value=prev;
+      else if(ports.includes("COM17"))imu.portSel.value="COM17";
+      imu.bridgeRow.hidden=false;
+      imu.bridgeBtn.hidden=false;
+      if(!ports.length && !imu.source)imuNotice("未检测到本机串口，可插入设备后点击刷新。");
+      else if(!imu.source)imuNotice("");
+    }catch{
+      imu.bridgeRow.hidden=true;
+      imu.bridgeBtn.hidden=true;
+    }
+  }
+  function imuStop(){
+    if(imu.source==="demo"){
+      clearInterval(imu.timer);
+      imu.timer=null;
+      imu.source="";
+      imu.active=false;
+      imuSetControls();
+    }else if(imu.source==="bridge"){
+      imu.es?.close();
+      imu.es=null;
+      imu.source="";
+      imu.active=false;
+      imuSetControls();
+    }else if(imu.source==="serial" && imu.reader){
+      imu.stopping=true;
+      imuSetControls(true);
+      imu.reader.cancel().catch(()=>{});
+    }
+  }
+  imu.refreshBtn.addEventListener("click",imuRefreshPorts);
+  imu.targetSel.addEventListener("change",()=>{imuSyncTargetUi();imuTare(false);if(imu.latest)imuApply(false);imuRenderReadout(performance.now());});
+  imu.panel.addEventListener("toggle",()=>{if(imu.panel.open)imuRenderReadout(performance.now());});
+  imu.tareBtn.addEventListener("click",()=>{imuTare(true);if(imu.latest)imuApply(false);imuRenderReadout(performance.now());});
+  imu.enable.addEventListener("change",()=>{if(imu.enable.checked && imu.latest)imuApply(true);});
+  for(const el of [imu.scaleSel,imu.invRoll,imu.invPitch,imu.invYaw]){
+    el.addEventListener("change",()=>{if(imu.latest)imuApply(false);});
+  }
+  imu.bridgeBtn.addEventListener("click",()=>{
+    if(imu.source==="bridge"){imuStop();return;}
+    const port=imu.portSel.value;
+    if(!port){imuNotice("请先选择串口端口。");return;}
+    imuResetStats();
+    imu.stopping=false;
+    imu.source="bridge";
+    imu.active=true;
+    imuSetControls();
+    const url=`/api/imu/stream?port=${encodeURIComponent(port)}&baud=${encodeURIComponent(imu.baudSel.value)}`;
+    const es=new EventSource(url);
+    imu.es=es;
+    es.onmessage=ev=>{
+      if(imu.es!==es || !ev.data)return;
+      try{
+        const bin=atob(ev.data);
+        const bytes=new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        imu.parser.push(bytes,imuOnFrame);
+      }catch{}
+    };
+    es.addEventListener("error",ev=>{
+      if(imu.es!==es)return;
+      let msg="本机串口连接中断或打开失败，请确认端口未被占用。";
+      if(ev.data){try{msg=JSON.parse(ev.data);}catch{msg=String(ev.data);}}
+      imuStop();
+      imuNotice(msg);
+    });
+  });
+  imu.serialBtn.addEventListener("click",async()=>{
+    if(imu.source==="serial"){imuStop();return;}
+    if(!navigator.serial){imuNotice("当前浏览器不支持 Web Serial，请使用 Edge / Chrome 或本机串口。");return;}
+    imuSetControls(true);
+    let port,opened=false;
+    try{
+      port=await navigator.serial.requestPort();
+      await port.open({baudRate:Number(imu.baudSel.value),bufferSize:65536});
+      opened=true;
+      imuResetStats();
+      imu.stopping=false;
+      imu.port=port;
+      imu.reader=port.readable.getReader();
+      imu.source="serial";
+      imu.active=true;
+      imuSetControls();
+      while(!imu.stopping){
+        const {done,value}=await imu.reader.read();
+        if(done)break;
+        imu.parser.push(value,imuOnFrame);
+      }
+    }catch(e){
+      if(e.name!=="NotFoundError")imuNotice("浏览器串口打开失败："+e.message);
+    }finally{
+      imuSetControls(true);
+      imu.reader?.releaseLock();
+      imu.reader=null;
+      if(opened)await port.close().catch(()=>{});
+      imu.port=null;
+      imu.source="";
+      imu.active=false;
+      imu.stopping=false;
+      imuSetControls();
+    }
+  });
+  imu.demoBtn.addEventListener("click",()=>{
+    if(imu.source==="demo"){imuStop();return;}
+    imuResetStats();
+    imu.stopping=false;
+    imu.source="demo";
+    imu.active=true;
+    imuSetControls();
+    const t0=performance.now();
+    imu.timer=setInterval(()=>{
+      const t=(performance.now()-t0)/1000;
+      const roll=18*Math.sin(1.4*t),pitch=10*Math.sin(0.9*t),yaw=20*Math.sin(0.5*t);
+      const quat=window.ImuWrist.matToQuat(window.ImuWrist.eulerZxyToMat(roll,pitch,yaw));
+      imuOnFrame({type:"DEMO",deviceMs:Math.round(t*1000),euler:[roll,pitch,yaw],gyr:[0,0,0],acc:[0,0,1],quat});
+    },20);
+  });
+  window.addEventListener("beforeunload",()=>{
+    if(imu.source==="bridge")imu.es?.close();
+    if(imu.source==="demo")clearInterval(imu.timer);
+    if(imu.source==="serial" && imu.reader)imu.reader.cancel().catch(()=>{});
+  });
+  if(!navigator.serial)imu.serialBtn.title="当前浏览器不支持 Web Serial";
+  imuSyncTargetUi();
+  imuSetControls();
+  imuRefreshPorts();
 
   const raycaster = new T.Raycaster();
   const pointer = new T.Vector2();
@@ -971,6 +1327,14 @@ function start(T) {
       viewTarget.lerpVectors(focusTween.from,focusTween.target,ease);
       orbit.radius=T.MathUtils.lerp(focusTween.startRadius,focusTween.radius,ease);placeCamera();
       if(t===1)focusTween=null;
+    }
+    if(imu.dirty){
+      imuApply(false);
+    }
+    const frameNow=performance.now();
+    if(frameNow-imu.lastUiAt>=180){
+      imu.lastUiAt=frameNow;
+      imuRenderReadout(frameNow);
     }
     renderer.render(scene,camera);
     renderLabels();

@@ -17,6 +17,7 @@
 <script defer src="vendor/manifold-3.5.5.js"></script>
 <script defer src="contact-inspection.js"></script>
 <script defer src="arm-fit.js"></script>
+<script defer src="imu-wrist.js"></script>
 <script defer src="prototype.js"></script>
 <link rel="stylesheet" href="glass.css"></head>
 <body class="machine">
@@ -64,6 +65,42 @@
 <div id="controls"></div>
 <label class="reverse"><input type="checkbox" id="backdrive"><span><strong>腕部反驱演示</strong><small id="reverse-help">拖动握把改变所选腕轴角度</small></span></label>
 <label class="reverse" id="backdrive-controls" hidden>反驱转轴 <select id="backdrive-axis"><option value="0">腕滚转</option><option value="1" selected>腕屈伸</option><option value="2">腕偏航</option></select></label>
+<details class="imu-panel" id="imu-panel" open aria-label="IMU 姿态映射">
+  <summary class="imu-head"><strong>IMU 姿态映射</strong><span id="imu-state">未连接</span></summary>
+  <div class="imu-body">
+    <div class="imu-row" id="imu-bridge-row">
+      <label>端口 <select id="imu-port" aria-label="串口端口"></select></label>
+      <button type="button" id="imu-refresh" title="刷新串口列表">刷新</button>
+      <label>波特率 <select id="imu-baud" aria-label="波特率"><option>9600</option><option>38400</option><option>57600</option><option selected>115200</option><option>230400</option><option>460800</option><option>921600</option><option>1000000</option><option>2000000</option></select></label>
+    </div>
+    <div class="imu-actions">
+      <button type="button" id="imu-bridge">连接本机串口</button>
+      <button type="button" id="imu-serial">浏览器串口</button>
+      <button type="button" id="imu-demo">模拟演示</button>
+    </div>
+    <div class="imu-row imu-target-row">
+      <label>映射目标 <select id="imu-target" aria-label="映射目标"><option value="wrist" selected>末端手柄（腕部 3 轴）</option><option value="base">底座电机（肘俯仰 + 臂回转）</option></select></label>
+    </div>
+    <div class="imu-row imu-map">
+      <label class="imu-check"><input type="checkbox" id="imu-enable" checked> 启用映射</label>
+      <button type="button" id="imu-tare">姿态归零</button>
+      <label>倍率 <select id="imu-scale" aria-label="映射倍率"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></label>
+      <label>滤波 <select id="imu-filter" aria-label="姿态滤波"><option value="0">关</option><option value="0.04">轻</option><option value="0.09" selected>中</option><option value="0.18">强</option></select></label>
+    </div>
+    <div class="imu-invert">
+      <span>反向</span>
+      <label id="imu-inv-roll-label"><input type="checkbox" id="imu-inv-roll"> 滚转</label>
+      <label><input type="checkbox" id="imu-inv-pitch"> 俯仰</label>
+      <label><input type="checkbox" id="imu-inv-yaw"> 偏航</label>
+    </div>
+    <div id="imu-readout" class="imu-readout" aria-live="off">
+      <div class="imu-line"><span class="imu-tag">IMU 相对</span><span>R<b class="imu-val" id="imu-r">—</b></span><span>P<b class="imu-val" id="imu-p">—</b></span><span>Y<b class="imu-val" id="imu-y">—</b></span></div>
+      <div class="imu-line"><span class="imu-tag" id="imu-out-label">末端目标</span><span><em id="imu-o0-k">R</em><b class="imu-val" id="imu-o0">—</b></span><span><em id="imu-o1-k">P</em><b class="imu-val" id="imu-o1">—</b></span><span id="imu-o2-wrap"><em id="imu-o2-k">Y</em><b class="imu-val" id="imu-o2">—</b></span></div>
+      <div class="imu-line imu-meta-line"><span id="imu-meta">等待数据…</span><span id="imu-lim" class="imu-limit">已限幅</span></div>
+    </div>
+    <p id="imu-notice" role="status" hidden></p>
+  </div>
+</details>
 </div></div>
 <section class="display-settings" aria-label="患者屏幕">
 <label class="display-toggle"><input type="checkbox" id="show-display" aria-controls="display-controls"> 显示患者屏幕</label>

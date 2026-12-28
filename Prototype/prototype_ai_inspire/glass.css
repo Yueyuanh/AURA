@@ -165,3 +165,36 @@ body:not(.machine) :is(.motor,.corner,.note,.specs div){background:rgba(255,255,
 #hole-sheet th,#hole-sheet td{padding:5px 3px;text-align:left;border-bottom:1px solid var(--line)}
 #sheet-content #hole-sheet{padding:10px 14px}
 #sheet-content #hole-sheet :is(table,p,h4){font-size:calc(14px * var(--sheet-zoom,1))}
+
+details.imu-panel{border-top:1px solid var(--line);padding:10px 15px;font-size:12px}
+.machine aside details.imu-panel > summary.imu-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:2px 0;color:var(--text);font-size:13px;cursor:pointer;list-style:none;user-select:none}
+.machine aside details.imu-panel > summary.imu-head::-webkit-details-marker{display:none}
+.imu-head strong{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650}
+.imu-head strong::before{content:"";width:6px;height:6px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(-45deg);transition:transform .16s ease}
+details.imu-panel[open] > summary.imu-head strong::before{transform:rotate(45deg) translate(-1px,-1px)}
+.imu-body{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+#imu-state{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid var(--line);color:var(--muted);flex:none}
+#imu-state.real{color:#0f5c4e;border-color:rgba(24,132,110,.35);background:rgba(210,247,239,.75)}
+#imu-state.sim{color:#7c4d0f;border-color:rgba(196,132,38,.35);background:rgba(255,241,214,.78)}
+.imu-row,.imu-actions,.imu-invert{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.imu-row label,.imu-invert label{display:inline-flex;align-items:center;gap:4px;color:var(--muted)}
+.imu-target-row label{width:100%;justify-content:space-between}
+.imu-target-row select{flex:1;max-width:none}
+.imu-check{color:var(--text)!important;font-weight:500;cursor:pointer}
+.imu-panel select{color:var(--text);background:rgba(245,250,251,.85);border:1px solid var(--line);border-radius:9px;padding:3px 6px;font:inherit}
+.imu-panel button{font-size:12px;padding:4px 9px;border-radius:10px}
+.imu-actions button{flex:1 1 auto;white-space:nowrap}
+.imu-invert{color:var(--muted);gap:10px}
+.imu-invert span{font-weight:500}
+.imu-invert label.dim{opacity:.42}
+.imu-readout{padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.82);font:11.5px/1.6 var(--mono);color:var(--text);font-variant-numeric:tabular-nums;overflow:hidden}
+.imu-line{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.imu-line em{font-style:normal;color:var(--muted)}
+.imu-tag{color:var(--muted);flex:none;width:7.2ch;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.imu-val{display:inline-block;min-width:6.4ch;text-align:right;font-weight:600;margin-left:1px}
+.imu-meta-line{justify-content:space-between;color:var(--muted);margin-top:2px}
+#imu-meta{overflow:hidden;text-overflow:ellipsis}
+.imu-limit{color:#b4491b;font-weight:700}
+#imu-lim{visibility:hidden;flex:none}
+#imu-lim.show{visibility:visible}
+#imu-notice{font-size:11.5px;color:#8a361a;margin:0;line-height:1.45}
