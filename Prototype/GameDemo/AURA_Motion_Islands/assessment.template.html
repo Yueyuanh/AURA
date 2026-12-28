@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>AURA · 上肢运动评估</title><link rel="stylesheet" href="/assessment.css">
+<header><strong><i>∿</i> AURA　<span>上肢运动评估</span></strong><div><button id="json">导出记录</button> <button id="print">打印报告 / PDF</button></div></header>
+<main>
+<div class="notice">教学演示　·　仅驱动虚拟模型。手柄角度不代表人体关节角度，不能测量被动阻力或作出诊断。被动检查由受训专业人员线下完成，勿用设备快速牵伸。</div>
+<div class="meta"><label>记录编号 <input id="code" placeholder="匿名编号" maxlength="30"></label><label>检查侧 <select id="side"><option>右侧</option><option>左侧</option></select></label><label>评估者 <input id="who" placeholder="代号" maxlength="30"></label><label>日期 <input type="date" id="date"></label><small>仅保留本页会话，刷新前请导出</small></div>
+<div class="layout">
+<section id="device">
+<div class="line"><h2 id="sceneTitle">六轴仿真器</h2><span id="state" role="status">连接中</span></div>
+<div id="anatomy" hidden>
+<div id="humanStage"><canvas id="humanCanvas" aria-label="MS-Human-700 三维人体示范"></canvas><div id="pointName"></div><div id="sideLabel"></div></div>
+<div class="controls"><button id="autoView">动作视角</button><button id="wideView">上身全景</button><button id="deviceView">查看设备</button></div>
+<input id="scrub" type="range" min="0" max="1000" value="0" aria-label="回看人体动作">
+<small>MS-Human-700　·　拖动旋转，滚轮缩放，示范结束后可拖动进度条。</small>
+</div>
+<button id="backHuman" hidden>返回人体示范</button>
+<iframe title="六轴仿真器" id="model"></iframe>
+<div class="controls"><select id="group" aria-label="控制目标"><option value="3">末端 J4–J6</option><option value="0">前三轴 J1–J3</option></select><select id="mount" aria-label="手柄方向"><option value="90">Z +90°</option><option value="0">Z 0°</option><option value="-90">Z −90°</option></select><button id="zero" disabled>共享归零</button></div>
+<small id="mapping"></small>
+<hr><div class="line"><h2>手柄相对角度</h2><span id="elapsed">0.0 s</span></div>
+<div id="values"><b>Roll —</b><b>Pitch —</b><b>Yaw —</b></div>
+<canvas id="plot" width="920" height="200" aria-label="三轴手柄角度随时间变化"></canvas>
+<div class="controls"><select id="task" aria-label="采集任务"></select><button id="record" class="primary" disabled>开始采集</button><button id="demo" disabled>模拟 6 秒</button></div>
+<small id="feedback">等待手柄。无设备时可运行合成轨迹。</small>
+<div id="trials"></div>
+</section>
+<section id="scale">
+<nav><button>FMA-UE</button><button>改良 Tardieu</button><button>MAS</button></nav>
+<div id="fma">
+<div id="intro" class="result"><div class="line"><b>逐项引导 · 33 项</b><button class="primary" id="begin" disabled>开始引导</button></div>
+<small>先看示范，再跟练或人工检查，最后确认分数。可按项目跳转。</small></div>
+<div id="wizard" hidden>
+<div class="line"><b id="count"></b><button id="exitGuide">量表总览</button></div>
+<progress id="progress" max="33"></progress>
+<select id="jump" aria-label="选择评估项目"></select>
+<div id="phases"><span>1　看示范</span><span>2　跟练或检查</span><span>3　人工确认</span></div>
+<h2 id="action"></h2>
+<div id="cue"></div>
+
+<p id="criterion"></p>
+<div class="controls"><button id="again">重新示范</button><button class="primary" id="follow">开始跟练</button></div>
+<div id="advice" role="status" class="result"></div>
+<details id="rule"><summary>参考分如何计算</summary><small id="method"></small></details>
+<div class="line"><strong>评估者确认分</strong><div id="grades"></div></div>
+<input id="remark" maxlength="200" placeholder="本项备注或未测原因" aria-label="本项备注或未测原因">
+<div class="controls"><button id="prev">上一项</button><button id="later">暂未评</button><button id="next" class="primary">下一项</button></div>
+<button id="review">查看进度与报告</button>
+</div><div class="line"><h2>上肢运动功能</h2><strong id="total"></strong></div>
+<p>卒中后上肢运动部分 · 坐位，评估者依标准手册检查。多数主动项目按 0 未完成、1 部分完成、2 充分完成记录，例外以逐项标准为准。肩肘代偿、反射和抓握须另行观察。正式测试移开手柄，避免支撑或握持改变表现。</p>
+<div id="scores"></div><div id="items"></div>
+</div>
+<div id="passive" hidden>
+<label>靶肌群 <select id="muscle"><option>肘屈肌群</option><option>肘伸肌群</option><option>腕屈肌群</option><option>腕伸肌群</option><option>前臂旋前肌群</option></select></label>
+<label>体位与固定 <input id="position" placeholder="填写实际检查体位、近端固定方式"></label>
+<p>每份记录对应一个检查侧和一组靶肌。请先选肌群，换组时导出后刷新。手柄仅作动作展示，请勿根据曲线转折推断卡顿。</p>
+<div id="mts"><h2>改良 Tardieu · X 0–4 版</h2>
+<p>V1 为尽可能慢的被动活动，V2 为肢段自由下落速度，V3 为快速牵伸。本表记录 V1 与 V3。由检查者用量角器测量，统一起始零位，沿肌肉拉长方向递增。</p>
+<label>角度参考 <input id="origin" placeholder="零位、拉长方向及量具"></label>
+<label>V1　最大被动范围 R2（°）<input id="r2" type="number" min="0" max="360" step="any"></label>
+<div id="quality"></div>
+<label>V3　卡顿或阵挛起点 R1（°）<input id="r1" type="number" min="0" max="360" step="any" disabled></label>
+<div class="result" id="difference"></div>
+<p>R2−R1 表示慢速被动终点与快速反应点之间的角度差。无明确反应点时不计算。解释须结合体位、软组织限制和临床检查。</p></div>
+<div id="mas" hidden><h2>改良 Ashworth · 被动阻力</h2><p>由评估者在受检者仰卧放松时检查。按所引指南，在约 1 秒内被动通过可用范围，屈肌向伸展方向检查，伸肌反之。记录触诊与活动阻力。</p><div id="tone"></div>
+<p>采用有序分级。1+ 单列，不换算为小数或与其他量表相加。关节及软组织因素也会影响阻力。</p></div>
+</div>
+<label class="notes">评估备注<textarea id="notes" rows="3" placeholder="记录代偿、疼痛、未测原因和检查条件，避免填写身份信息"></textarea></label>
+<details open id="sources"><summary>量表原件与评估依据</summary>
+<p>本页为教学记录表，项目说明为摘要。正式检查请使用原表和对应版本的完整操作规范。</p>
+<a href="https://www.gu.se/sites/default/files/2025-06/chinese-fma-ue-2025.pdf">哥德堡大学 · FMA-UE 中文量表 PDF</a>
+<a href="https://www.gu.se/sites/default/files/2024-01/FM-UE%20eng%20240117%20MANUAL.pdf">哥德堡大学 · FMA-UE 逐项操作手册 PDF</a>
+<a href="https://www.sralab.org/rehabilitation-measures/tardieu-scalemodified-tardieu-scale">Shirley Ryan AbilityLab · 改良 Tardieu 版本与测量依据</a>
+<a href="https://www.sralab.org/sites/default/files/2017-06/Modified%20Ashworth%20Scale%20Instructions.pdf">Shirley Ryan AbilityLab · MAS 操作与分级 PDF</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/34952873/">改良 Tardieu 用于成人上肢的信效度 · 系统综述</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/10498344/">Ashworth 与 MAS 的测量局限 · 综述</a>
+<details><summary>人体模型 · MS-Human-700 · Apache 2.0</summary>
+<p>坐姿与关节动画由 RBM-MuJoCo 导出。左侧示范由右臂镜像生成。</p>
+<pre style="white-space:pre-wrap;font-size:11px">{{HUMAN_LICENSE}}</pre></details>
+</details>
+</section></div></main><dialog id="summaryView"><div class="line"><button id="resume">返回评估</button><button id="missing">补评缺项</button><button id="saveJson">导出 JSON</button><button id="savePdf" class="primary">打印 / 存为 PDF</button></div><div id="paper"></div></dialog><article id="report"></article><script type="application/octet-stream" id="skeletonData">{{HUMAN_GZIP}}</script>
+<script>{{HUMAN_VIEWER}}</script><script src="/assessment.js"></script></html>

@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh" translate="no">
+  <link rel="icon" href="data:,"><meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>AURA • Motion Islands</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #473342;
+      font: 15px system-ui;
+      overflow: hidden;
+      background: #ffd79b;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+    header,
+    footer,
+    section,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    header,
+    footer {
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      justify-content: space-between;
+    }
+    header {
+      top: 4%;
+    }
+    footer {
+      bottom: 4%;
+      color: white;
+      text-shadow: 0 2px 4px #142740aa;
+    }
+    strong {
+      font: italic 900 30px Georgia;
+    }
+    small {
+      font: bold 11px system-ui;
+      letter-spacing: 2px;
+      display: block;
+    }
+    button,
+    select {
+      padding: 11px 17px;
+      background: #fff4dcec;
+      color: #463243;
+      border: none;
+      font: bold 14px system-ui;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: white;
+    }
+    #splash {
+      position: absolute;
+      left: 5%;
+      bottom: 13%;
+      color: #fffbe5;
+      text-shadow: 0 3px 10px #37243b55;
+      pointer-events: none;
+    }
+    h1 {
+      font: italic 900 clamp(42px, 6vw, 96px)/0.88 Georgia;
+      margin: 14px 0;
+    }
+    h2 {
+      margin: 12px 0;
+    }
+    #go {
+      background: #c93129;
+      color: white;
+      padding: 15px 28px;
+      font-size: 16px;
+      pointer-events: auto;
+      box-shadow: 0 4px #872639;
+    }
+    #go:hover {
+      background: #ef4734;
+    }
+    dialog {
+      background: #fff4dc;
+      border: 0;
+      border-radius: 24px;
+      padding: 26px;
+      max-width: min(460px, 95vw);
+      color: inherit;
+    }
+    dialog button,
+    dialog select {
+      background: #f3d7b8;
+    }
+    #usbPanel label, #pidControls label {
+      display: grid;
+      grid-template-columns: 5em minmax(0, 1fr) 3.5em;
+      align-items: center;
+      margin: 10px 0 4px;
+      gap: 8px;
+    }
+    #usbPanel input, #pidControls input { width: 100%; accent-color: #26756b; }
+    #usbPanel output, #pidControls output { text-align: right; font-variant-numeric: tabular-nums; }
+    dialog::backdrop {
+      background: #33223888;
+    }
+    #message,
+    section {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    section {
+      top: 4%;
+      padding: 10px 20px;
+      background: #fff6dfda;
+      border-radius: 26px;
+    }
+    #message {
+      top: 19%;
+      font-weight: 900;
+      color: white;
+      text-shadow: 0 2px 6px #442033;
+      font-size: 23px;
+    }
+    #imuLamp {
+      display:inline-flex; align-items:center; gap:7px; padding:5px 10px;
+      background:#102e38dc; border-radius:20px; font-weight:700;
+      font-size:12px; margin-right:8px; color:white; text-shadow:none;
+    }
+    #imuLamp::before {
+      content:""; width:9px; height:9px; border-radius:50%; background:#ff796f;
+    }
+    #imuLamp[data-connected="true"]::before { background:#56ef9b; }
+    #meter {
+      height: 5px;
+      background: #fff6;
+      border-radius: 4px;
+      position: relative;
+      margin-top: 7px;
+    }
+    i {
+      position: absolute;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: #ffda62;
+      top: -3px;
+      border-radius: 50%;
+    }
+    #bar {
+      display: flex;
+      gap: 3px;
+      margin-top: 8px;
+    }
+    #bar span {
+      width: 10px;
+      height: 5px;
+      border-radius: 2px;
+      background: #5e364635;
+    }
+    #score {
+      font: 900 23px Georgia;
+    }
+    #detail {
+      white-space: pre-line;
+      line-height: 1.8;
+    }
+    #splash p {
+      font-weight: bold;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @container (max-width: 800px) {
+      section {
+        top: 12%;
+        font-size: 12px;
+      }
+      #splash {
+        bottom: 9%;
+      }
+      nav {
+        gap: 4px;
+      }
+      button {
+        font-size: 12px;
+        padding: 9px;
+      }
+      footer {
+        font-size: 11px;
+        bottom: 2%;
+      }
+      #message {
+        top: 22%;
+        font-size: 16px;
+      }
+      strong {
+        font-size: 23px;
+      }
+      small {
+        font-size: 9px;
+      }
+      #splash p {
+        font-size: 12px;
+      }
+    }
+
+    #tabs {
+      position: absolute;
+      top: 12%;
+      left: 3%;
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    #tabs button,
+    #mode {
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+    #tabs .active {
+      background: #15474a;
+      color: white;
+    }
+    #mode {
+      color: white;
+      background: #bc4931;
+    }
+    #splash {
+      background: linear-gradient(90deg, #143341a8, transparent);
+      padding: 15px 38px 20px 20px;
+      border-radius: 22px;
+      left: 2%;
+      max-width: 94%;
+    }
+    #detail {
+      max-width: 340px;
+    }
+    #head {
+      font-size: clamp(36px, 5vw, 80px);
+    }
+    body.other header strong,
+    body.other header small {
+      color: white;
+      text-shadow: 0 2px 6px #1238;
+    }
+    #lesson {
+      width: min(94vw, 780px);
+      max-width: 94vw;
+      background: #fff8ec;
+    }
+    #demo {
+      height: clamp(190px, 38vh, 380px);
+      position: relative;
+      background: #cee8e1;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    #demo canvas {
+      position: static;
+      width: 100%;
+      height: 100%;
+    }
+    #lesson p {
+      line-height: 1.65;
+    }
+    #lesson button {
+      padding: 8px 13px;
+      margin: 4px 0;
+    }
+    #lesson button.active {
+      background: #145352;
+      color: white;
+    }
+    #caption {
+      position: absolute;
+      right: 4%;
+      bottom: 6%;
+      color: #145352;
+    }
+    #target {
+      position: absolute;
+      right: 4%;
+      top: 22%;
+      width: 106px;
+      height: 82px;
+      background: #14334199;
+      border: 1px solid #fff8;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    #target div {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: white;
+    }
+    #target #goal {
+      width: 19px;
+      height: 19px;
+      border: 3px solid #ffc853;
+      background: transparent;
+    }
+    #target small {
+      position: absolute;
+      top: 104%;
+      color: white;
+      text-shadow: 0 1px 3px #123;
+    }
+    @container (max-width: 1100px) {
+      header {
+        top: 1.6%;
+      }
+      section {
+        top: 10%;
+        left: auto;
+        right: 3%;
+        transform: none;
+      }
+      #tabs {
+        top: 10%;
+      }
+      nav {
+        gap: 5px;
+      }
+      nav button {
+        padding: 8px;
+        font-size: 12px;
+      }
+    }
+    @container (max-width: 760px) {
+      #tabs {
+        top: 8%;
+        gap: 3px;
+      }
+      #tabs button,
+      #mode {
+        font-size: 11px;
+        padding: 7px;
+      }
+      section {
+        top: 14%;
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 4px 10px;
+      }
+      header strong {
+        font-size: 18px;
+      }
+      header small {
+        display: none;
+      }
+      nav button {
+        font-size: 11px;
+        padding: 7px;
+      }
+      #target {
+        top: 24%;
+        width: 74px;
+        height: 55px;
+      }
+      #message {
+        top: 29%;
+      }
+      #splash {
+        padding: 10px;
+        bottom: 8%;
+      }
+      #detail {
+        max-width: 245px;
+      }
+      #bar span {
+        width: 6px;
+      }
+      #score {
+        font-size: 16px;
+      }
+    }
+    @container (max-height: 520px) {
+      #tabs {
+        top: 15%;
+      }
+      section {
+        top: 15%;
+      }
+      #head {
+        font-size: 28px;
+        margin: 6px 0;
+      }
+      #splash {
+        bottom: 8%;
+        padding: 8px;
+      }
+      #detail {
+        line-height: 1.2;
+        font-size: 12px;
+      }
+      #go {
+        padding: 8px 16px;
+      }
+    }
+    body { display:flex; height:100dvh; }
+    #arena { flex:1; min-width:0; min-height:0; position:relative; isolation:isolate;
+      container-type:size; overflow:hidden; }
+    #cfg { position:static; margin:0; width:clamp(332px,29vw,390px); max-width:100%;
+      height:100%; max-height:none; border-radius:0; padding:0 18px 20px;
+      overflow:auto; overscroll-behavior:contain; font-size:14px; }
+    #cfg p { margin:10px 0; }
+    #cfg button, #cfg select { padding:8px 12px; font-size:13px; }
+    #cfg small { letter-spacing:0; line-height:1.5; margin:6px 0; }
+    #cfg input { accent-color:#26756b; vertical-align:middle; }
+    #cfg #ygain, #cfg #gain { width:32%; }
+    #cfg #zero { background:#15474a; color:white; }
+    #cfgTop { position:sticky; top:0; background:#fff4dc; padding:14px 0 10px;
+      z-index:1; border-bottom:1px solid #47334224; margin-bottom:12px; }
+    #cfgTop h2 { margin:0 0 10px; }
+    #readings { background:#e3eee3; color:#15474a; border-radius:12px;
+      padding:9px 12px; font:600 13px/1.7 system-ui; font-variant-numeric:tabular-nums; }
+    #readings div { display:flex; justify-content:space-between; gap:6px; }
+    @container (max-width: 940px) {
+      #tabs button, #mode { padding:7px; font-size:11px; }
+      #bar span { width:6px; }
+      section { padding:5px 10px; font-size:12px; }
+    }
+    @container (max-width: 760px) {
+      #tabs { top:48px; }
+      section { top:88px; }
+      #target { top:148px; }
+    }
+    @media (max-width: 800px) {
+      body { flex-direction:column; }
+      #cfg { width:100%; height:46dvh; }
+      #cfgTop { padding:6px 0; }
+      #cfgTop h2 { font-size:17px; margin-bottom:6px; line-height:32px; }
+      #readings { padding:4px 10px; }
+    }
+    @container (max-height: 510px) {
+      #splash { bottom:10%; padding:6px; }
+      #head { font-size:22px; margin:3px 0; }
+      #detail { margin:5px 0; }
+      #target { top:auto; bottom:20%; }
+      #message { top:36%; }
+    }
+    #hotkeys {position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;gap:12px;
+      align-items:center;background:#103c42dc;color:#fff9ea;padding:7px 12px;border-radius:20px;
+      font-size:12px;white-space:nowrap;z-index:2}
+    kbd {font:bold 12px system-ui;display:inline-block;color:#193f42;background:#fff4dc;
+      padding:1px 6px;border-radius:5px;box-shadow:0 2px #b4b59e;margin-right:3px}
+    #hotkeys button {background:none;color:inherit;padding:0;font:inherit}
+    #hotkeys button:hover {color:#ffce72}
+    @container(max-width:1120px){#hotkeys{bottom:9%} #splash{bottom:17%}}
+    @container(max-width:610px){#hotkeys{font-size:10px;gap:6px;bottom:10%} #hotkeys kbd{font-size:10px;padding:1px 3px} #hotkeys .optional{display:none} footer{font-size:10px}}
+    @container(max-height:540px){#hotkeys{bottom:1%} footer{bottom:10%} #splash{bottom:18%}}
+    #summary {width:min(850px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;padding:0;
+      background:#fff9ec;color:#173e40;box-shadow:0 24px 90px #10293266;font-size:14px}
+    #summary::backdrop{background:#10293390;backdrop-filter:blur(5px)}
+    #summary button {padding:9px 15px;font-size:13px;background:#eee5d3;color:#173e40}
+    #summary .primary {background:#14645f;color:white}
+    #summary .row {display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+    #celebrate {text-align:center;background:radial-gradient(ellipse at bottom,#21867a,#103b43 80%);
+      padding:42px 14px;color:#fff6dc;position:relative;overflow:hidden}
+    #celebrate h2 {font-size:30px;letter-spacing:3px}
+    #celebrate button {margin-top:18px;background:#ffde95}
+    #medal {position:relative;display:grid;place-content:center;width:166px;height:166px;margin:20px auto;
+      border-radius:50%;background:#123e43;box-shadow:0 0 0 2px #ffde95,0 0 0 9px #ffde9522,0 10px 50px #ffda672e;
+      animation:arrive .65s cubic-bezier(.18,1.5,.4,1)}
+    #medal b {font:italic bold 52px Georgia;color:#ffda84}
+    #medal span {font-size:12px;letter-spacing:4px}
+    .ribbon {position:absolute;top:-20px;width:7px;height:14px;animation:fall 2.3s ease-in forwards}
+    @keyframes fall {to{transform:translate(38px,540px) rotate(580deg)}}
+    @keyframes arrive {from{transform:scale(.5);opacity:0}}
+    #resultBody {padding:22px 26px;animation:arrive .32s ease-out}
+    #summary h2 {margin:4px 0;font-size:24px}
+    #summary small {font-size:12px;letter-spacing:.4px;font-weight:500;line-height:1.6}
+    #summary p {line-height:1.65;margin:9px 0}
+    #resultScore {font:bold italic 36px Georgia;color:#b54b28}
+    #metrics {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+    #metrics div {background:#e6efe6;padding:10px 14px;border-radius:12px}
+    #metrics b {font-size:20px;display:block;font-variant-numeric:tabular-nums}
+    #chartBox {border-radius:16px;background:#fff;padding:12px 15px;border:1px solid #e9e6da;margin:12px 0}
+    #chartBox button {font-size:12px;padding:6px 11px}
+    #chartBox [aria-pressed=true] {background:#174947;color:white}
+    #trace {display:block;position:static;z-index:auto;width:100%;height:clamp(140px,24vh,240px);cursor:crosshair}
+    #legend {font-weight:700;word-spacing:6px;font-size:12px}
+    #readout {color:#526b6a;min-height:19px;font-variant-numeric:tabular-nums}
+    #limit {color:#576966;border-left:3px solid #ce9958;padding-left:10px;margin:14px 0}
+    @media(max-width:600px){#metrics{grid-template-columns:1fr 1fr} #resultBody{padding:15px} #summary h2{font-size:20px}}
+    @media(prefers-reduced-motion:reduce){#summary *{animation:none!important}}
+    #fishGoal {position:absolute;top:20%;left:3%;display:flex;align-items:center;gap:10px;
+      padding:9px 15px;background:#103c42e8;color:#fff8d6;border-radius:18px;font-size:13px}
+    #fishGoal strong{font:bold 16px system-ui}
+    #fishSwatch {width:26px;height:16px;border-radius:60%;position:relative;margin-left:8px}
+    #fishSwatch::before {content:"";position:absolute;left:-8px;top:1px;width:11px;height:14px;background:inherit;clip-path:polygon(0 0,100% 50%,0 100%)}
+    #fishSwatch::after {content:"";position:absolute;right:4px;top:4px;width:4px;height:4px;border-radius:50%;background:#213136;border:1px solid white}
+    @container(max-width:760px){#fishGoal{top:132px;padding:5px 10px} #fishGoal span{display:none}}
+    #arena:has(#levelPicker:not([hidden])) #message {top:28%;font-size:18px}
+    #challenge {position:absolute;top:20%;left:3%;display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:68%;font-size:13px;font-weight:700}
+    #levelPicker {padding:8px 10px;font-size:13px}
+    #eventHint {background:#123e43df;color:#fff5cd;padding:8px 13px;border-radius:20px}
+    #eventHint.warning{background:#9b3326ed;color:white}
+    @container(max-width:760px){#challenge{top:126px;max-width:90%;font-size:11px} #levelPicker{padding:6px;font-size:11px}}
+    .gateTag {position:absolute;transform:translate(-50%,-115%);pointer-events:none;
+      font:700 13px system-ui;letter-spacing:1px;white-space:nowrap;padding:3px 9px;
+      border:1px solid #8eeeff;border-radius:8px;background:#073d53ed;color:white;
+      box-shadow:0 2px 5px #10394140}
+    #golfAxes {position:absolute;right:3%;bottom:calc(4% + 36px);pointer-events:none;
+      width:clamp(106px,9cqw,128px);font-variant-numeric:tabular-nums;text-align:center}
+    #golfAxes canvas {position:static;display:block;width:100%;height:auto;z-index:auto;
+      opacity:.86;filter:drop-shadow(0 1px 1px #10343970)}
+    #golfAngles {display:block;color:#fffefaeb;font-size:10px;font-weight:600;
+      text-shadow:0 1px 3px #163934;white-space:nowrap;margin-top:-6px}
+    @container(max-width:800px){#golfAxes{width:98px;bottom:15%}}
+    @container(max-height:530px){#golfAxes{width:90px;bottom:18%}}
+    #portalOut {background:#402961ed;border-color:#dfbfff}
+    @container(max-width:760px){.gateTag{font-size:10px;padding:2px 5px}}
+  </style>
+  <main id="arena">
+  <div id="tabs">
+    <button>云间飞行</button><button>海岛推杆</button><button>珊瑚渔场</button
+    ><select id="mode">
+      <option>单轴 · 自动高度</option>
+      <option selected>双轴 · 自由升降</option>
+    </select>
+  </div>
+  <span class="gateTag" id="portalIn" hidden>↓ 入口</span>
+  <span class="gateTag" id="portalOut" hidden>↑ 出口</span>
+  <div id="challenge"><select id="levelPicker" aria-label="推杆起始关卡" hidden></select><span id="eventHint"></span></div>
+  <div id="fishGoal" hidden><span>目标鱼</span><b id="fishSwatch"></b><strong id="targetFish"></strong></div>
+  <div id="target" hidden>
+    <div id="goal"></div>
+    <div id="player"></div>
+    <small>环心 / 飞机</small>
+  </div>
+  <dialog id="lesson">
+    <button style="float: right" onclick="lesson.close()">关闭 ×</button>
+    <h2>康复动作原理</h2>
+    <div id="choices"></div>
+    <div id="demo"><b id="caption"></b></div>
+    <button id="freeze">暂停示范</button> <button id="view">局部视角</button>
+    <p id="explain"></p>
+    <p id="guide"></p>
+    <small
+      >仅作动作示意，幅度与节奏不代表训练处方。请由治疗师确认适合的动作与负荷，出现疼痛或不适立即停止。单个
+      IMU 无法识别代偿。</small
+    >
+  </dialog>
+  <header>
+    <div><strong>AURA</strong><small>MOTION ISLANDS</small></div>
+    <nav>
+      <button id="learn">康复动作原理</button>
+      <button id="sound">音效 开</button
+      ><button id="toggleCfg" aria-controls="cfg" aria-expanded="false">控制器</button><button id="hold" hidden>暂停</button>
+    </nav>
+  </header>
+  <section>
+    <div>
+      <b id="stage"></b>
+      <div id="bar"></div>
+    </div>
+    <b id="score">0000</b>
+  </section>
+  <div id="splash">
+    <small id="kicker">01　/　珊瑚群岛</small>
+    <h1 id="head">Coral<br />Skies</h1>
+    <p id="detail">穿过 24 道金环，瞄准环心星星获得额外积分。</p>
+    <button id="go">起飞　▶</button>
+  </div>
+  <aside id="golfAxes" hidden>
+
+    <canvas id="golfTriad" width="360" height="280" aria-label="相对中位的三维姿态坐标轴"></canvas>
+    <b id="golfAngles"></b>
+  </aside>
+  <div id="message"></div>
+  <footer>
+    <div>
+      <span id="imuLamp" role="status" data-connected="false">IMU 未连接</span>
+      <b id="controller">A / D 转向 · 拖动操控</b>
+      <div id="meter"><i id="dot"></i></div>
+    </div>
+    <b id="stats"></b>
+  </footer>
+  <div id="hotkeys">
+    <span><kbd>R</kbd>校准</span><span><kbd>空格</kbd><span id="spaceHelp">开始</span></span>
+    <span class="optional"><kbd>←</kbd><kbd>→</kbd>切换游戏</span>
+    <button id="finishRound" hidden><kbd>E</kbd>结束并结算</button>
+    <button id="lastReport" hidden>上次报告</button>
+  </div>
+  </main>
+  <dialog id="summary" aria-label="本局训练报告">
+    <div id="celebrate">
+      <small id="finishName"></small><h2 id="finishTitle"></h2>
+      <div id="medal"><b id="counter">0</b><span>本局得分</span></div>
+      <div id="finishLine"></div><button id="skipIntro">查看报告　→</button>
+    </div>
+    <div id="resultBody" hidden>
+      <div class="row"><div><small id="reportDate"></small><h2 id="reportTitle"></h2></div><b id="resultScore"></b></div>
+      <div id="metrics"></div>
+      <p id="gameReview"></p>
+      <div id="chartBox">
+        <div class="row"><div><button id="rates">角速度 °/s</button> <button id="angles">相对姿态 °</button></div><div id="legend"></div></div>
+        <canvas id="trace" aria-label="随有效游戏时间变化的三轴曲线"></canvas>
+        <small id="readout"></small>
+      </div>
+      <p id="motionReview"></p>
+      <small id="limit">手持单个 IMU 记录的是传感器运动。肩、肘、腕都能带动手部，无法据此拆分各关节出力、肌肉用力或代偿。得分仅反映本局游戏表现，不能判断康复程度。</small>
+      <div class="row"><button id="csvOut">导出曲线 CSV</button><div><button id="closeReport">关闭 Esc</button> <button class="primary" id="replay">再来一局　↻</button></div></div>
+    </div>
+  </dialog>
+  <dialog id="cfg" aria-label="控制器">
+    <div id="cfgTop">
+    <button style="float: right" onclick="cfg.close()">完成</button>
+    <h2>控制器</h2>
+      <div id="readings">
+        <div>当前角度 <b id="raw">—</b></div>
+        <div>控制量 <b id="liveControl">—</b></div>
+      </div>
+    </div>
+    <select id="src">
+      <option>键盘 / 拖动</option>
+      <option>本机运动传感器</option>
+      <option>外置 IMU / 远程手机</option>
+      <option selected>HiPNUC IMU · 自动连接</option>
+    </select>
+    <div id="usbPanel" hidden>
+      <small id="usbState" role="status">正在连接本机 IMU 服务…</small>
+      <label for="mountZ">手柄绕 Z 轴<select id="mountZ" style="grid-column:2 / -1;min-width:0"><option value="0">原方向 0°</option><option value="90" selected>正转 +90°</option><option value="-90">反转 −90°</option></select></label>
+      <small>所有游戏共用，从 +Z 看向原点，正转为逆时针。</small>
+      <label for="sensitivity">灵敏度
+        <input id="sensitivity" type="range" min="10" max="100" step="5" value="15" />
+        <output for="sensitivity" id="sensValue">15%</output>
+      </label>
+      <label for="lowpass"><span id="filterLabel">滤波系数</span>
+        <input id="lowpass" type="range" min="0" max="0.98" step="0.01" value="0.90" />
+        <output for="lowpass" id="filterValue">0.90</output>
+      </label>
+      <small id="filterHelp">灵敏度越低，微动越轻。低通系数越大，越平稳，响应越慢。</small>
+    </div>
+    <div id="fishControl" hidden style="padding:10px 12px;background:#e3eee3;border-radius:14px;margin:10px 0">
+      左右控制　<select id="drive"><option selected value="pid">PID 跟随</option><option value="legacy">低通滤波</option></select>
+      <div id="pidControls">
+        <label>比例 Kp<input id="kp" type="range" min="20" max="500" step="10" value="80"><output></output></label>
+        <label>积分 Ki<input id="ki" type="range" min="0" max="40" step="1" value="4"><output></output></label>
+        <label>阻尼 Kd<input id="kd" type="range" min="4" max="50" step="1" value="50"><output></output></label>
+        <small>比例越大跟随越快，积分修正持续偏差，阻尼抑制来回摆动。上钩后锁定左右，越线自动解锁。</small>
+        <button id="pidDefault">恢复 PID 默认值</button>
+      </div>
+      <small id="hookFeedback"></small>
+    </div>
+    <p id="note">
+      手机本机使用需 HTTPS 和运动权限。远程手机请启动配套服务并扫描终端二维码。
+    </p>
+    <button id="permit">启用本机传感器</button>
+    <p>
+      控制轴
+      <select id="axis">
+        <option>roll</option>
+        <option>pitch</option>
+        <option>yaw</option>
+      </select>
+      <label><input type="checkbox" id="rev" />反向</label>
+    </p>
+    <p id="swingOptions" hidden><label><input type="checkbox" id="swingReverse" />Pitch 击球反向</label> · <b id="swingState">等待抬腕</b></p>
+    <p id="yset">
+      Pitch 满幅
+      <input
+        id="ygain"
+        type="range"
+        min="3"
+        max="60"
+        value="30"
+        oninput="yd.innerText = this.value"
+      /><span id="yd">30</span>°
+      <label><input id="yrev" type="checkbox" />上下反向</label>
+    </p>
+    <p><button id="zero">设为中立位</button></p>
+    <p>
+      满幅角度 <input id="gain" type="range" min="3" max="60" value="30" />
+      <span id="deg">30</span>°
+    </p>
+    <p><span id="wear"></span>　按 R 保存到后端，刷新页面仍保留。</p>
+    <p>
+      <span id="rate">航速</span>
+      <select id="speed">
+        <option selected value="10">舒缓</option>
+        <option value="16">巡航</option>
+        <option value="23">疾速</option>
+      </select>
+    </p>
+    <small>R 设中立位 · 空格开始 / 暂停 / 继续 · ← / → 切换游戏并重置本局</small>
+    <button id="restart">重置本局</button>
+    <small
+      >仅供交互演示。由治疗师确认动作和负荷，勿强求幅度，疼痛或不适立即停止。读数是设备姿态，不能判断关节角度或代偿。</small
+    >
+  </dialog>
+  <script src="three.min.js?v=160-precompiled-2"></script>
+
+  <script src="imu.js?v=mount-2"></script>
+  <script src="report.js?v=mount-1"></script>
+  <script src="game.js?v=mount-2"></script>
+</html>

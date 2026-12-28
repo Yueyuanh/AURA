@@ -1,0 +1,9 @@
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Keep large, self-contained HTML bundles out of line-oriented diffs.
+/Prototype/GameDemo/Simulator.html text eol=lf -diff
+/Prototype/GameDemo/AURA_Motion_Islands/assessment.html text eol=lf -diff
+/Prototype/GameDemo/AURA_Motion_Islands/three.min.js text eol=lf -diff
+/Prototype/GameDemo/AURA_Motion_Islands/.build/video-original.html text eol=lf -diff
+/Prototype/GameDemo/视频评估/AURA_FMA_UE_Demo.html text eol=lf -diff

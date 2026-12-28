@@ -1,0 +1,55 @@
+<meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><style>
+  body {
+    background: #112337;
+    color: white;
+    font: 20px system-ui;
+    padding: 8vw;
+  }
+  button {
+    padding: 18px;
+    background: #cbfb76;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+  }
+</style>
+<h1>AURA.</h1>
+保持页面亮屏，在电脑选择外置 IMU 并校准。
+<p><button id="b">连接并允许姿态感应</button></p>
+<p id="o"></p>
+<script>
+  b.onclick = async () => {
+    try {
+      if (!window.DeviceOrientationEvent || !isSecureContext)
+        throw Error("请用系统浏览器通过 HTTPS 打开");
+      if (
+        DeviceOrientationEvent.requestPermission &&
+        (await DeviceOrientationEvent.requestPermission()) != "granted"
+      )
+        throw Error("未授权");
+      let w = new WebSocket(location.href.replace(/^http/, "ws"));
+      b.disabled = true;
+      w.onopen = () => (o.innerText = "已连接，等待读数");
+      w.onclose = () => {
+        o.innerText = "连接断开，请重连";
+        b.disabled = false;
+      };
+      let last = 0;
+      window.ondeviceorientation = (e) => {
+        if (w.readyState === 1 && performance.now() - last > 44) {
+          last = performance.now();
+          let data = { roll: e.gamma, pitch: e.beta, yaw: e.alpha };
+          o.innerText = Object.entries(data)
+            .map(([k, v]) => k + " " + (v?.toFixed(1) ?? "—") + "°")
+            .join("\n");
+          w.send(JSON.stringify(data));
+        }
+      };
+    } catch (e) {
+      o.innerText = e.message;
+    }
+  };
+</script>

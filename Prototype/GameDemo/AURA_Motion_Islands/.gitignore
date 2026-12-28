@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.build/node_modules/
+
+.aura-setup.lock
+# Screenshots and scratch snippets from local browser checks
+/.build/*.png
+/.build/*.jpg
+/.build/human-preview.cjs
+/*-check.jpg
+/*-check.png
+/*-preview.jpg
+/coast-*.jpg
+/golf-world.jpg
+/view-*.jpg
